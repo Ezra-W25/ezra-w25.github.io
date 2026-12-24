@@ -51,13 +51,14 @@ footer{border-top:1px solid var(--line);padding:26px var(--pad) 34px;color:var(-
  .big figure,.three{grid-template-columns:minmax(0,1fr)}.big figure{gap:22px}.big figure:nth-child(even) .film{order:0}.three{gap:56px}.me .btn{width:100%}.me .btns{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film video{transition:none}}
+@keyframes away{to{opacity:0}}.film.on:not(.still) button span{animation:away .5s 2.2s forwards}.film button:focus-visible span{animation:none!important}@media(hover:hover){.film:hover button span{animation:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#jobs">Skip to the films</a>
 <header class="top" id="top">
 <div class="film" data-t="A motorcycle comes apart down to the last bolt and runs again. Then a storm of shop paperwork turns into one simple tool." data-tall="a/hero-tall.2e8b5327.mp4" data-wide="a/hero-wide.6fa6e285.mp4"><picture><source media="(max-width:740px)" srcset="a/hero-tall.98f3eaa0.jpg"><img src="a/hero-wide.3913ad6e.jpg" alt="A motorcycle comes apart down to the last bolt and runs again. Then a storm of shop paperwork turns into one simple tool." fetchpriority=high></picture><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Pause"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.500 3.300A1 1 0 0 0 7 4.200Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div>
-<div class="hello"><div><h1>Ezra Whitney</h1><p>I’m an aircraft mechanic who builds software.</p></div>
+<div class="hello"><div><h1>Ezra Whitney</h1><p>I’m an aircraft mechanic who fixes what slows a shop down.</p></div>
 <div class="btns"><a class="btn" href="play.html">Try it yourself</a></div></div>
 </header>
 <main>
