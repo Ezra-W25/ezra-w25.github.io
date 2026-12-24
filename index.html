@@ -1,619 +1,99 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ezra Whitney | Tools for the Shop Floor</title>
-<meta name="description" content="I build software around the work your team does every day. Try three interactive examples in auto repair, aviation, and construction.">
-<meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ezra Whitney | I turn messy work into simple tools</title>
+<meta name="description" content="Short films of what I build: a motorcycle down to the last bolt, and tools that fix stuck jobs.">
 <meta name="theme-color" content="#ffffff">
-<link rel="preload" as="fetch" crossorigin="anonymous" href="a/r1.a47a5e45.bin">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website"><meta property="og:title" content="Ezra Whitney | I turn messy workflows into simple tools">
-<meta property="og:description" content="Take a motorcycle apart in 3D, then try three shop demos.">
-<meta property="og:url" content="https://ezra-w25.github.io/">
-<meta property="og:image" content="https://ezra-w25.github.io/a/card.0e81beac.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OCA0MiI+CjxwYXRoIGZpbGw9IiMxODNkZDkiIGQ9Ik0wIDVoMTNsOCAyMi01IDEzaC0zeiIvPgo8cGF0aCBmaWxsPSIjMDkyNjllIiBkPSJNMTMgNDBsOC0xMy00LTEweiIvPgo8cGF0aCBmaWxsPSIjMzQ1YmZmIiBkPSJNMTMgNDBMMjUgNWgxMkwyNSA0MHoiLz4KPHBhdGggZmlsbD0iIzEzMzVjOCIgZD0iTTI1IDVoMTJsNyAyMi01IDEzaC0yeiIvPgo8cGF0aCBmaWxsPSIjMDgyMDliIiBkPSJNMzcgNDBsNy0xMy00LTExeiIvPgo8cGF0aCBmaWxsPSIjMzE1OGZmIiBkPSJNMzcgNDBMNDcgNWwxMS01LTExIDQweiIvPgo8L3N2Zz4K">
-<style>@font-face{font-family:Inter;src:url(a/inter.693b77d4.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--ew-ink:#080e1b;--ew-body:#222f43;--ew-blue:#1338c6;--ew-hover:#0a269e;--ew-field:#eef3fb;--ew-line:#c2cede;--max:1310px;--pad:6.6vw;color-scheme:only light;font-family:Inter,Arial,sans-serif;color:var(--ew-ink);background:#fff;font-synthesis:none;-webkit-font-smoothing:antialiased;font-optical-sizing:auto;scroll-behavior:smooth}
-*{box-sizing:border-box}
-body,h1,h2,h3,p{margin:0}
-a{text-decoration:none;color:inherit}
-button,select{font:inherit;border:0;background:transparent;padding:0;color:inherit;cursor:pointer}
-button:disabled{cursor:default}
-a,button,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button,a{transition:box-shadow .18s,transform .2s}
-svg,i{display:inline-flex;width:1.25em;height:1.25em;flex:none;vertical-align:middle}
-i>svg{width:100%;height:100%}
-:focus-visible{outline:3px solid #3466d5;outline-offset:4px}
-[tabindex="-1"]{outline:none}
-.sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.skip:focus{position:fixed;left:12px;top:12px;padding:12px;background:white;z-index:99}
-.wrap{width:calc(100% - 2 * var(--pad));max-width:var(--max);margin-inline:auto}
-.top,.brand,nav,.pdf,.actions,.button,.switches,.switches button,.kicker,.casebar,.controls,.select,.reset,.panelhead,.sum,.status,.badge,.under,.next,#others,#others button,.loc,footer,.counter,.record,.tag{display:flex;align-items:center}
-.top{height:clamp(86px,7.4vw,114px);position:relative;justify-content:space-between;z-index:3}
-.brand{gap:11px;letter-spacing:-.042em;font-size:clamp(1.3rem,1.6vw,1.64rem);font-weight:715;white-space:nowrap}
-.brand img{width:1.86em;height:auto}
-nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(26px,3.3vw,54px)}
-nav a,footer>a:last-child{font-size:.97rem;font-weight:535;letter-spacing:-.025em;color:#142039}
-nav a:hover,footer>a:last-child:hover,.reset:hover,#others button:hover{color:var(--ew-blue)}
-.pdf,.button{gap:10px;border-radius:10px;justify-content:center;font-weight:590;letter-spacing:-.023em;line-height:1.25}
-.pdf{font-size:.935rem;border:1px solid #adbdd0;padding:13px 18px;box-shadow:0 2px 3px #17294f08}
-.pdf:hover,.plain:hover{background:#f2f5fc;border-color:#bdc7d9}
-#menu{display:none}
-.hero{display:grid;position:relative;grid-template-columns:47% 53%;align-items:center;padding-block:clamp(42px,4.4vw,76px) clamp(64px,6.6vw,110px)}
-.intro{position:relative;z-index:1}
-h1,h2,h3{text-wrap:balance}
-h1{font-size:clamp(3.25rem,5.91vw,5.7rem);font-weight:668;letter-spacing:-.045em;word-spacing:.022em;line-height:1.025}
-h1 span,h2 span{color:var(--ew-blue)}
-.intro p,.lead,.aside p,.method p,.bio p{color:var(--ew-body);line-height:1.55;letter-spacing:-.024em}
-.intro p{max-width:min(94%,22.6em);font-size:clamp(1.14rem,1.52vw,1.48rem);margin-top:clamp(21px,2vw,33px);font-weight:475;line-height:1.49}
-.actions{gap:14px;margin-top:clamp(29px,2.65vw,43px)}
-.button{font-size:1rem;padding:16px 25px;min-height:54px}
-.primary{color:white;background:var(--ew-blue);box-shadow:0 3px 5px #0d38e21a,inset 0 0 0 1px #123be047}
-.primary:hover{background:var(--ew-hover);box-shadow:0 5px 18px #103ee32e}
-.button:active,.pdf:active,.switches button:active{transform:scale(.975)}
-.actions .primary i{width:17px;height:17px}
-.plain{border:1px solid #adbdd0;color:var(--ew-ink);background:white;box-shadow:0 2px 3px #17294f08}
-.showcase{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;align-self:center}
-.visual{width:112%;margin:-5% -8% 0 -4%;position:relative;isolation:isolate;touch-action:pan-y;user-select:none;pointer-events:auto}
-.scene{position:relative;aspect-ratio:1.5}
-.art{filter:brightness(1.017);width:100%;height:100%;object-fit:contain;position:absolute;inset:0;opacity:0;transform:translate(2.3%,-1.4%) scale(.965);transition:opacity .32s,transform .72s cubic-bezier(.22,.83,.24,1);pointer-events:none}
-.art.current{opacity:1;transform:none;transition-delay:.06s;z-index:1}
-#paper{position:absolute;inset:-18% -2% 0 0;overflow:clip;z-index:2;perspective:780px;pointer-events:none}
-#paper b{position:absolute;opacity:0;aspect-ratio:1.4;clip-path:polygon(0% 0%,100% 20%,62% 100%)}
-.switches{justify-content:center;gap:2px;background:#eaf0fb;padding:5px;border-radius:50px;margin-top:clamp(12px,1.55vw,26px);z-index:2;max-width:100%}
-.switches button,#others button,.reset{justify-content:center;gap:8px;padding:12px clamp(12px,1.32vw,23px);font-size:.945rem;letter-spacing:-.022em;white-space:nowrap;color:#1b283f;font-weight:590;border-radius:50px;min-height:44px}
-.switches button i{width:1.35em;height:1.35em}
-.switches button:hover{color:var(--ew-blue)}
-.switches button[aria-pressed=true]{color:#fff;background:var(--ew-blue);box-shadow:0 1px 4px #0a258533,0 2px 8px #28386908;font-weight:650}
-.demo{background:var(--ew-field);border-block:1px solid #e6ebf4;padding-block:clamp(50px,5vw,82px) clamp(42px,4.4vw,70px);scroll-margin-top:0}
-.casebar,.under,.next,footer{justify-content:space-between}
-.kicker{color:var(--ew-blue);font-weight:610;font-size:1rem;gap:9px;letter-spacing:-.025em}
-.kicker i{width:22px;height:22px}
-select{appearance:none;position:relative;width:100%;height:100%;font-size:.94rem;font-weight:560;letter-spacing:-.02em;padding:0 35px 0 43px;z-index:1;border-radius:9px}
-.select{position:relative;height:44px;border-radius:9px;background:white;border:1px solid #a6b5ca}
-.select i{position:absolute;left:14px}
-.select i:last-child{width:17px;left:auto;right:12px}
-.controls{gap:8px}
-.reset{padding-inline:12px 0}
-h2{font-size:clamp(2.4rem,3.95vw,4rem);letter-spacing:-.04em;word-spacing:.014em;line-height:1.075;font-weight:640}
-.demo h2{margin-top:18px}
-.lead{font-size:clamp(1.075rem,1.31vw,1.28rem);margin-top:17px;max-width:43em}
-#station{margin-top:36px;display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(18px,2vw,32px);align-items:stretch}
-.panel{background:white;border:1px solid #bfcee2;border-radius:20px;box-shadow:0 10px 32px #26375507,0 2px 4px #273d5906;overflow:hidden;--p:clamp(22px,2.35vw,40px);display:flex;flex-direction:column}
-.panelhead{padding:19px var(--p);gap:10px;border-bottom:1px solid #e7ebf3}
-.panelhead svg{color:var(--ew-blue);width:22px;height:22px}
-.panelhead strong,.sum span,.record,.tag,.choice b,.line b{font-weight:600;letter-spacing:-.022em}
-.panelhead small,.choice small,.line div>span,.note,.under,.receipt p{color:var(--ew-body);line-height:1.5;font-size:.97rem;letter-spacing:-.009em;font-weight:475}
-.panelhead small{margin-left:auto}
-.inside{padding:var(--p);display:flex;flex-direction:column;flex:1}
-h3{font-size:clamp(1.4rem,1.9vw,2rem);letter-spacing:-.031em;font-weight:625;line-height:1.19}
-.note{margin:7px 0 17px}
-.choice{display:flex;align-items:flex-start;gap:13px;padding:17px 0;cursor:pointer;line-height:1.38}
-.choice+.choice,.sum,.line+.line,.record+.record{border-top:1px solid #d4dfed}
-.choice input{width:20px;height:20px;flex:none;margin:1px 0;cursor:pointer;accent-color:var(--ew-blue)}
-.choice small,.line div>span{display:block;margin-top:3px}
-.choice>b{margin-left:auto}
-.sum,.record,.tag{justify-content:space-between;gap:12px;padding-block:17px}
-.sum strong{font-size:1.34rem;letter-spacing:-.04em}
-.inside .button{width:100%;padding:13px 16px;min-height:49px;margin-top:auto}
-.inside .button+.button{margin-top:10px}
-.inside .quiet{color:var(--ew-blue)}
-.quiet:hover{background:#eef3fb}
-.badge{font-size:.93rem;letter-spacing:-.02em;font-weight:640;gap:7px;border-radius:8px;background:#ffefce;color:#663300;padding:8px 12px}
-.badge.good{background:#d3f5e4;color:#034a35}
-.line{display:flex;align-items:flex-start;gap:15px;padding:20px 0}
-.line:last-child{padding-bottom:0}
-.stamp,.seal{background:#edf2ff;color:var(--ew-blue);display:grid;place-items:center;flex:none;border-radius:10px;width:42px;height:42px}
-.stamp svg{width:22px;height:22px}
-.receipt{margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:392px;gap:15px}
-.seal{background:#d3f5e4;color:#034a35;border-radius:50%;width:53px;height:53px}
-.seal svg{width:30px;height:30px}
-.receipt p{margin-bottom:12px}
-.record,.tag{font-size:1rem;padding:19px 0;font-weight:480}
-.record b,.tag b{font-variant-numeric:tabular-nums;font-weight:620}
-.record b span{color:#842800;background:#ffe6ba}
-.tag{background:#eff4fd;border-radius:8px;padding:14px;margin-bottom:16px}
-.tag small{font-size:.95rem}
-.counter{margin:12px 0 25px;justify-content:space-between;padding:10px;border:1px solid var(--ew-line);border-radius:12px}
-.counter b{font-weight:610;font-size:1.5rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.counter button{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:#ecf1ff;color:var(--ew-blue)}
-.under{margin-top:20px;gap:24px}
-.under span{white-space:nowrap;font-size:.92rem}
-.next{margin-top:36px;padding-top:27px;border-top:1px solid #d7e0ee}
-.next strong{font-weight:565;letter-spacing:-.025em}
-#others{gap:10px}
-#others button{border:1px solid #abbaD1;background:white;color:var(--ew-ink)}
-.approach,.bio{display:grid;grid-template-columns:41% 52%;justify-content:space-between;padding-block:clamp(75px,8vw,136px);scroll-margin-top:0}
-.aside p,.bio p{margin-top:22px;font-size:clamp(1.065rem,1.36vw,1.28rem)}
-.aside p{max-width:21em}
-.method article{display:flex;align-items:flex-start;gap:22px}
-.method article+article{border-top:1px solid var(--ew-line);padding-top:32px;margin-top:32px}
-.method i{color:var(--ew-blue);width:30px;height:30px}
-.method p{font-size:1.04rem;margin-top:10px;max-width:36em}
-.about{background:#091327;color:#fff}
-.bio{grid-template-columns:48% 41%}
-.bio h2 span,.loc i{color:#b9ceff}
-.bio p{color:#f6f8ff;font-size:1.09rem}
-.loc{font-size:.95rem;margin-top:26px;gap:8px;color:#fff}
-.contact{align-self:center}
-.contact .small{font-size:.945rem;margin-top:15px}
-.contact .button{display:inline-flex;margin-top:26px}
-footer{padding-block:34px}
-footer .brand{font-size:1.24rem}
-@media(min-width:1600px){.hero{padding-top:72px}}
-@media(max-width:1100px){
- :root{--pad:5vw}
- .switches button{font-size:.88rem;gap:6px;padding:10px 13px;min-height:40px}
- .visual{width:108%;margin-left:-4%;margin-right:-4%}
- .intro p{max-width:90%}
- .button{padding:15px 21px;min-height:51px}
-}
-@media(max-width:900px){
- nav{gap:18px}nav a{font-size:.9rem}.pdf{font-size:.86rem;padding:12px}
- .switches button{flex-direction:column;font-size:.82rem;gap:4px;padding:9px 15px;border-radius:12px}
- .switches{border-radius:16px}
- h1{font-size:5.98vw}
- .actions{gap:10px}.actions .button{font-size:.95rem;padding:14px 17px}
- .intro p{font-size:1.06rem}
- #station{grid-template-columns:1fr 1fr;gap:15px}
- .panel{--p:20px}.panelhead small,.choice small,.note,.line div>span{font-size:.92rem}
- .line{gap:11px}.choice{gap:10px}.panelhead{gap:7px}.stamp{width:33px;height:33px}
- .stamp svg{width:19px;height:19px}
- .approach,.bio{grid-template-columns:40% 55%}
-}
-@media(max-width:740px){
- :root{--pad:6vw}
- .top{height:75px}
- .brand{font-size:1.18rem;gap:8px}
- .brand img{width:1.78em}
- nav{position:absolute;top:90%;transform:none;right:0;left:auto;display:none;background:white;padding:10px;border:1px solid var(--ew-line);border-radius:14px;box-shadow:0 10px 38px #15204c1c;min-width:180px}
- nav.open{display:grid;gap:0}
- nav a{padding:14px;font-size:1rem}
- .pdf{margin-left:auto;padding:10px 13px;gap:7px;font-size:.85rem}
- #menu{margin:0 -9px 0 6px;display:grid;width:40px;height:44px;place-items:center}
- #menu svg{width:23px;height:23px}
- .hero{display:flex;flex-direction:column;align-items:stretch;padding-block:30px 42px}
- .intro{width:100%}
- h1{font-size:clamp(2.6rem,11.48vw,4.7rem);letter-spacing:-.042em;line-height:1.015}
- .intro p{max-width:23em;font-size:clamp(1.03rem,4.25vw,1.22rem);margin-top:18px;line-height:1.46}
- .actions{margin-top:23px;gap:12px}
- .actions .button{padding:14px 20px;font-size:.96rem;min-height:49px}
- .showcase{width:100%;margin-top:15px}
- .visual{width:106%;margin:0 -3%;max-width:530px}
- .switches{margin-top:6px;border-radius:40px;gap:0;padding:4px}
- .switches button{font-size:clamp(.79rem,3.3vw,.94rem);padding:10px clamp(9px,2.75vw,17px);flex-direction:row;gap:6px;border-radius:40px}
- .demo{padding-block:36px}
- .kicker{font-size:.91rem;gap:6px}
- .kicker i{width:18px;height:18px}
- .select{height:40px}.select>i:first-child{display:none}
- .controls{gap:6px}select{font-size:.88rem;padding:0 29px 0 11px}
- .select i:last-child{right:8px}
- .reset{padding:8px;width:34px;margin-right:-6px}
- .reset span{display:none}
- .demo h2{margin-top:20px}
- h2{font-size:clamp(2.08rem,8.8vw,3.2rem)}
- .lead{font-size:1.02rem;margin-top:14px}
- #station{margin-top:24px;grid-template-columns:100%;gap:16px}
- .panel{--p:clamp(18px,5.15vw,27px);border-radius:16px}
- .panelhead{padding-block:16px}
- .inside{min-height:0}
- .inside .button{margin-top:4px}
- .receipt{padding:15px 0}
- .line{padding-block:17px}
- .under{align-items:start;flex-direction:column;gap:10px;margin-top:18px}
- .next{align-items:start;flex-direction:column;gap:13px;margin-top:23px;padding-top:23px}
- #others{gap:8px}
- #others button{padding:11px 15px;font-size:.9rem}
- .approach,.bio{display:block;padding-block:60px}
- .method,.contact{margin-top:36px}
- .method article{gap:15px}.method article+article{margin-top:24px;padding-top:24px}
- .method i{width:23px;height:23px}
- .aside p,.method p,.bio p{margin-top:13px;font-size:1rem}
- .loc{font-size:.88rem}
- .contact{border-top:1px solid #404b63;padding-top:32px}
- footer .brand{font-size:1.05rem}footer>a:last-child{font-size:.89rem}
-}
-@media(max-width:380px){
- .switches{width:100%;justify-content:space-between}
- .switches button{gap:4px;padding:10px 7px;font-size:.8rem}
- .brand{font-size:1.05rem}.pdf{padding:10px;font-size:.79rem}
- .actions .button{padding:13px 16px;font-size:.89rem}.kicker i{display:none}
- .panelhead small{font-size:.8rem}.panelhead{font-size:.92rem}
-}
-@media(max-width:348px){.switches button i,.top .pdf span{display:none}.kicker{max-width:100px}.choice{font-size:.92rem}.choice input{width:16px;height:16px}#others button{padding:10px}.actions .button{padding-inline:13px}}
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-.bridge{display:grid;grid-template-columns:1fr 2.5fr;gap:28px;align-items:baseline;margin:38px 0 0;padding-top:32px;border-top:1px solid #d7e0ee}
-.bridge h3{font-size:1.25rem}
-.bridge p{font-size:1.02rem;line-height:1.55;letter-spacing:-.018em;max-width:44em;color:var(--ew-body)}
-@media(max-width:740px){.bridge{grid-template-columns:1fr;gap:9px;margin-top:24px;padding-top:24px}.bridge p{font-size:1rem}}
-
-
-/* Explicit foregrounds and surfaces also apply in embedded document viewers. */
-#ew-portfolio{color-scheme:only light;color:var(--ew-ink);background:#fff}
-#ew-portfolio :is(header,footer,.hero,.approach,.panel,.select,.pdf,.plain,#others button,.skip){color:var(--ew-ink);background-color:white}
-#ew-portfolio .demo{color:var(--ew-ink);background-color:var(--ew-field)}
-#ew-portfolio :is(h1,h2,h3,strong,b,.brand,.pdf span,.button span,.choice span,.sum span,.record>span,.reset span,.under span,.tag small){color:inherit}
-#ew-portfolio :is(nav a,footer>a:last-child){color:#15223a}
-#ew-portfolio :is(.intro,.method,.aside,.demo) p:not(.sr){color:var(--ew-body);font-weight:465}
-#ew-portfolio :is(.line div>span,.choice small,.note,.panelhead small){color:var(--ew-body)}
-#ew-portfolio .about{color:white;background-color:#091327}
-#ew-portfolio .about p{color:#f6f8ff;font-weight:455}
-#ew-portfolio :is(.loc,.about h2,.about h3){color:white}
-#ew-portfolio .primary{color:white;background-color:var(--ew-blue)}
-#ew-portfolio .primary:hover{background-color:var(--ew-hover)}
-#ew-portfolio .about .primary{color:#0b237e;background-color:#fff}
-#ew-portfolio .about .primary:hover{background-color:#e4ecff}
-#ew-portfolio :is(.plain,.pdf):hover{background-color:#ecf1fc}
-#ew-portfolio :is(nav a,footer>a:last-child,#others button):hover{color:var(--ew-hover)}
-#ew-portfolio :is(#menu,.reset,.switches button[aria-pressed=false],select){color:#16243d;background-color:transparent}
-#ew-portfolio :is(.reset,.switches button[aria-pressed=false]):hover{color:var(--ew-hover)}
-#ew-portfolio select option{color:var(--ew-ink);background:white}
-#ew-portfolio .quiet{color:var(--ew-blue);background:white}
-#ew-portfolio .quiet:hover{background:#eef3ff}
-#ew-portfolio .counter button:disabled{background:#e6e9f2;color:#485571}
-#ew-portfolio .record b span{color:#792600;font-weight:720;padding-inline:2px}
-#ew-portfolio ::selection{background:#102f97;color:#fff}
-#ew-portfolio .about :focus-visible{outline-color:#c6d5ff}
-@media print{
- #ew-portfolio .about,#ew-portfolio .about :is(h2,h3,p,span,.loc){background:white;color:#081125}
- #ew-portfolio :is(.button,.switches button[aria-pressed=true]){background:white;color:#0a237c;border:1px solid currentColor}
-}
-
-/* ---- 3D builds ---- */
-.hero.live{grid-template-columns:39% 61%;padding-block:clamp(10px,1.6vw,30px) clamp(38px,4vw,64px);align-items:start}
-.live h1{font-size:clamp(3rem,5vw,4.95rem)}
-.live .intro{padding-top:clamp(20px,4.6vw,86px)}
-.rig{min-width:0;display:flex;flex-direction:column;align-items:center}
-#stage{position:relative;width:calc(100% + var(--pad)*1.2);margin-inline:calc(var(--pad)*-.6);height:clamp(440px,42vw,640px)}
-#stage canvas,#stage img{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;transition:opacity .35s;border-radius:16px}
-#stage img{object-fit:contain;pointer-events:none}
-#stage canvas:active{cursor:grabbing}
-#stage.busy canvas{opacity:0}
-#stage.ready img{opacity:0}
-.wait{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:.92rem;font-weight:560;color:var(--ew-body);background:#fffffff0;padding:8px 14px;border-radius:40px;white-space:nowrap}
-.wait:empty,#nut:empty{display:none}
-#nut{position:absolute;top:10px;right:calc(var(--pad)*.6);background:#fff;border:1px solid var(--ew-line);border-radius:12px;padding:11px 15px;font-size:.95rem;line-height:1.4;color:var(--ew-body);box-shadow:0 6px 22px #1b2f5a14;font-variant-numeric:tabular-nums;pointer-events:none;max-width:250px}
-#nut b{color:var(--ew-ink);font-weight:640}
-#nut i{width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:baseline}
-.builds{display:flex;justify-content:center;gap:2px;background:#eaf0fb;padding:5px;border-radius:50px;max-width:100%}
-.builds button{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px clamp(11px,1.2vw,20px);font-size:.94rem;letter-spacing:-.022em;white-space:nowrap;color:#1b283f;font-weight:590;border-radius:50px;min-height:44px}
-.builds button:hover{color:var(--ew-blue)}
-#ew-portfolio .builds button[aria-pressed=true]{color:#fff;background:var(--ew-blue);box-shadow:0 1px 4px #0a258533}
-.deck{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 20px;margin-top:18px;width:100%;min-height:48px}
-.apart{display:flex;align-items:center;gap:13px;font-weight:590;font-size:.97rem;letter-spacing:-.022em;min-height:44px}
-.apart input{appearance:none;width:clamp(150px,15vw,230px);height:44px;margin:0;background:transparent;cursor:pointer}
-.apart input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--ew-blue) var(--v,0%),#cdd9ec var(--v,0%))}
-.apart input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--ew-blue) var(--v,0%),#cdd9ec var(--v,0%))}
-.apart input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:7px solid var(--ew-blue);box-shadow:0 2px 6px #0d2a7a33}
-.apart input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:7px solid var(--ew-blue)}
-.key{display:flex;align-items:center;gap:8px;border:1px solid #adbdd0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:590;font-size:.95rem;letter-spacing:-.02em;background:#fff}
-.key:hover{background:#ecf1fc}
-#ew-portfolio .key[aria-pressed=true]{background:#e4ebff;border-color:var(--ew-blue);color:var(--ew-hover)}
-.key[hidden]{display:none}
-.made{border-top:1px solid var(--ew-line);padding-block:clamp(34px,3.6vw,54px) clamp(56px,6vw,96px)}
-.made>div:first-child{display:grid;grid-template-columns:39% 1fr;align-items:end;gap:0 0}
-.made h2{font-size:clamp(1.9rem,2.9vw,2.9rem)}
-.made .say{color:var(--ew-body);font-size:clamp(1.05rem,1.28vw,1.24rem);line-height:1.52;letter-spacing:-.02em;max-width:40em}
-.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,48px);margin-top:clamp(28px,3vw,44px)}
-.cells h3{font-size:1.06rem;letter-spacing:-.022em;color:var(--ew-blue)}
-.cells p{margin-top:9px;color:var(--ew-body);font-size:1.02rem;line-height:1.55;letter-spacing:-.014em}
-.cells a,.made .say a{color:var(--ew-blue);font-weight:590;text-decoration:underline;text-underline-offset:3px}
-.pitch{display:grid;grid-template-columns:52% 44%;justify-content:space-between;align-items:center;margin-top:6px}
-.pitch .visual{width:100%;margin:0;mix-blend-mode:multiply}
-.pitch .switches{margin-top:4px}
-.demo .casebar{min-height:44px}
-@media(max-width:1100px){.builds button{flex-direction:column;gap:3px;font-size:.82rem;padding:8px 13px;border-radius:14px}.builds{border-radius:18px}#stage{height:46vw}}
-@media(max-width:740px){
- .hero.live{display:flex;padding-block:14px 30px}
- .live .intro{padding-top:8px}.live h1{font-size:clamp(2.5rem,11.2vw,4.4rem)}
- .rig{width:100%;margin-top:6px}
- #stage{width:calc(100% + 2*var(--pad));margin-inline:calc(var(--pad)*-1);height:clamp(300px,84vw,480px)}
- #nut{right:var(--pad);top:2px;font-size:.88rem;padding:8px 12px}
- .builds{width:100%;padding:4px;gap:0}.builds button{flex:1;min-width:0;padding:8px 2px;font-size:clamp(.74rem,3.2vw,.86rem)}
- .deck{gap:8px 10px;margin-top:12px}.apart{width:100%}.apart input{flex:1;width:auto}.key{flex:1;justify-content:center;padding:10px 12px;white-space:nowrap}
- .made>div:first-child,.cells,.pitch{grid-template-columns:100%}
- .made .say{margin-top:14px}.cells{gap:24px}
- .pitch .showcase{margin-top:10px}.pitch .visual{max-width:460px}
-}
-@media(max-width:380px){.builds svg{display:none}.builds button{min-height:44px}}
-.brand .mark{width:1.86em;height:auto}
-#ew-portfolio #builds{grid-template-columns:44% 56%;align-items:center;padding-block:0 40px}
-#ew-portfolio #builds .intro{padding:0 0 7%}
-#builds .intro p{font-size:clamp(1.06rem,1.38vw,1.35rem);max-width:23.4em;padding-right:14px}
-#builds h1{font-size:clamp(2.6rem,5.36vw,5.13rem)}
-#stage{height:clamp(355px,34vw,545px);width:108%;margin:0 -4% 8px;overflow:hidden}
-#stage canvas{background:white}
-#stage canvas:focus-visible{outline-offset:-4px}
-#stage img{object-fit:contain}
-#modelTabs{width:max-content}
-#ew-portfolio #modelTabs button{background-color:transparent;color:#142039}
-#ew-portfolio #modelTabs button[aria-pressed=true]{color:white;background-color:#1338c6}
-#controlRow{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:8px}
-#ew-portfolio [hidden]{display:none!important}
-.apart{width:min(100%,480px);padding:0 6px;color:#16243d;font-size:.95rem}
-.apart input{flex:1;min-width:0}
-.apart output{font-variant-numeric:tabular-nums;width:43px;text-align:right;font-size:.92rem}
-.deck{gap:9px;margin-top:4px}
-#ew-portfolio .key{color:#102039;background:white}
-#ew-portfolio .key:hover{background:#f0f4ff}
-#ew-portfolio .key[aria-pressed=true]{color:white;background:#1338c6}
-.key>svg,.key i{width:18px;height:18px}
-#homeView{padding:12px;justify-content:center}
-#ew-portfolio #viewerTip{color:#283b55;font-size:.9rem;text-align:center;margin:12px 0;min-height:1.45em;line-height:1.45;font-weight:500}
-.captionBox{border-top:1px solid #bdcce0;display:grid;grid-template-columns:40% 56%;justify-content:space-between;padding-block:37px 49px;align-items:center}
-#ew-portfolio #modelName{color:#1234b6;font-size:1rem;letter-spacing:-.02em;font-weight:640;margin:0 0 10px}
-.captionBox h2{font-size:clamp(1.65rem,2.5vw,2.42rem)}
-#ew-portfolio .captionBox p{color:#1c2b42;line-height:1.5;font-size:1.0625rem;letter-spacing:-.018em;font-weight:455}
-#ew-portfolio .captionBox p.limits{font-size:.9rem;margin-top:8px}
-#demo{padding-top:36px}
-#demo .pitch .showcase{width:100%;min-width:0}
-#demo .visual{max-width:405px}
-#demo .casebar{justify-content:flex-start;gap:24px}
-#demo .pitch .switches{margin-top:12px}
-#demo .reset{padding:0}
-#demo .bridge{grid-template-columns:1fr 2.6fr}
-#ew-portfolio .about .button{color:#0b237e}
-#ew-portfolio #demo .bridge p{color:#182339}
-#demo .switches button,#modelTabs button{padding-inline:clamp(10px,1vw,19px)}
-@media(max-width:1100px){
- .top nav{gap:20px}
- #modelTabs button{flex-direction:row;gap:6px;border-radius:24px;padding:9px 11px;font-size:.88rem}
- #modelTabs{border-radius:30px}
- .intro .actions{gap:10px}.intro .actions .button{padding:13px 14px;min-height:48px;white-space:nowrap;font-size:.93rem}
- .pitch .switches button{padding:9px 8px!important;font-size:.86rem}
-}
-@media(min-width:741px) and (max-width:915px){
- #modelTabs button{flex-direction:column;border-radius:13px;gap:4px;padding:9px 13px}
- #modelTabs{border-radius:17px}
- .top nav{gap:16px}.top nav a{font-size:.88rem}
- #stage{height:300px}
- #builds .actions .button{font-size:.86rem;padding-inline:12px}
- #builds .actions{flex-wrap:wrap}
- .deck .key{font-size:.85rem;padding-inline:12px}
- #demo .switches button{padding-inline:11px!important}
-}
-@media(max-width:740px){
- #ew-portfolio #builds{display:flex;align-items:stretch;padding-block:22px 26px}
- #ew-portfolio #builds .intro{padding:0}
- #builds h1{font-size:clamp(2.52rem,11.1vw,4.1rem)}
- #builds .intro p{font-size:1.025rem;padding-right:0;max-width:32em}
- #stage{width:110%;margin:0 -5% 4px;height:clamp(245px,70vw,425px)}
- #modelTabs{width:100%;max-width:475px;border-radius:16px}
- #modelTabs button{padding:8px 4px;flex-direction:column;gap:4px;font-size:.84rem;border-radius:12px}
- #modelTabs button:first-child{flex:1.25}
- .deck .key{padding:11px 8px;flex:0 0 auto;gap:6px;font-size:.87rem}
- .captionBox{grid-template-columns:100%;gap:15px;padding-block:28px 34px}
- #demo .pitch{gap:0}
- #demo .pitch .visual{max-width:340px}
- #demo .switches button{padding-inline:10px!important}
- #demo .bridge{grid-template-columns:1fr}
- .casebar .reset span{display:inline}
- #demo .casebar{justify-content:space-between}
- #demo .casebar .reset{width:auto;margin-right:0}
- #station{margin-top:19px}
- #ew-portfolio #viewerTip{font-size:.87rem}
-}
-@media(max-width:380px){
- #builds .actions .button{padding-inline:11px;font-size:.84rem}
- #demo .switches button{font-size:.78rem;padding-inline:7px!important}
- #modelTabs button{font-size:.79rem}
- .deck{gap:5px}.deck .key{font-size:.81rem;padding-inline:8px}
- .deck button:not(#homeView)>svg{display:none}
-}
-@media(max-width:345px){#builds .actions .button{font-size:.78rem;padding-inline:9px}#modelTabs button{font-size:.73rem}}
-</style>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:title" content="Ezra Whitney | I turn messy work into simple tools"><meta property="og:description" content="Short films of what I build."><meta property="og:url" content="https://ezra-w25.github.io/"><meta property="og:image" content="https://ezra-w25.github.io/a/card.b0fd0839.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>
-.autopill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px 8px 11px;border:1px solid #c2cede;border-radius:50px;background:#fffffff0;color:#16243d;font:590 .875rem/1 Inter,Arial,sans-serif;letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
-.autopill svg{width:16px;height:16px;flex:none}.autopill:hover{border-color:#1338c6;color:#0a269e}
-#stage .autopill{position:absolute;right:calc(var(--pad)*.6);bottom:4px;z-index:2}
-.autopress{outline:3px solid #7f9cff!important;outline-offset:3px;transition:outline-color .2s}
-@media(max-width:740px){#stage .autopill{right:auto;left:4.6%;top:0;bottom:auto}}
-@media(max-width:380px){#ew-portfolio #demo .casebar{flex-wrap:wrap;gap:4px 12px}#demo .autopill{padding:8px 11px 8px 8px;font-size:.82rem}}
+@font-face{font-family:Inter;src:url(a/inter.693b77d4.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0b1746;--soft:#4b587c;--blue:#1d4fff;--paper:#fbfcff;--line:#dbe3f7;--pad:clamp(18px,4.2vw,64px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{color:var(--ink);font:450 1.0625rem/1.5 Inter,system-ui,sans-serif;letter-spacing:-.012em;background:var(--paper);overflow-x:hidden}
+a{color:inherit}h1,h2,h3{letter-spacing:-.045em;line-height:1.02;font-weight:720;text-wrap:balance}p{text-wrap:pretty}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:12px 18px;border-radius:8px}
+.film{position:relative;overflow:hidden;background:#0a1230;aspect-ratio:16/9;isolation:isolate}
+.film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.film video{opacity:0;transition:opacity .25s}.film.on video{opacity:1}
+.film button{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent}
+.film button span{position:absolute;right:14px;bottom:16px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0a1230a8;transition:opacity .2s,transform .2s}
+.film.still button span{right:50%;bottom:50%;width:84px;height:84px;transform:translate(50%,50%);background:var(--blue)}
+.film svg{width:44%;height:44%;fill:currentColor}.film .play{display:none}.film.still .play{display:block}.film.still .pause{display:none}
+.film button:focus-visible{outline:4px solid var(--blue);outline-offset:-6px}
+.film i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;z-index:2;pointer-events:none}
+.top .film{background:#fff;width:min(100%,calc((100svh - 128px)*16/9));margin:auto}
+.hello{display:flex;gap:18px 40px;align-items:center;justify-content:space-between;padding:26px var(--pad) 30px;max-width:1500px;margin:auto}
+.hello h1{font-size:clamp(1.7rem,2.7vw,2.5rem)}.hello p{color:var(--soft);font-size:1.125rem;margin-top:6px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:60px;background:var(--blue);color:#fff;font-weight:640;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#123be0}.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px #b8c5ea}.btn.alt:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section{padding:clamp(64px,9vw,140px) var(--pad) 0;max-width:1500px;margin:auto}
+h2{font-size:clamp(2.3rem,6vw,5.2rem);max-width:15ch;margin-bottom:clamp(30px,4vw,60px)}
+.big{display:grid;gap:clamp(56px,7vw,110px)}
+.big figure{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:center}
+.big figure:nth-child(even) .film{order:2}
+.film{border-radius:clamp(14px,1.6vw,26px)}.top .film{border-radius:0}
+h3{font-size:clamp(1.65rem,2.7vw,2.6rem);line-height:1.06}figcaption p{color:var(--soft);font-size:clamp(1.0625rem,1.3vw,1.25rem);margin-top:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,36px)}
+.three .film{aspect-ratio:4/5}.three figcaption{padding-top:20px}.three h3{font-size:clamp(1.4rem,1.9vw,1.9rem)}.three figcaption p{margin-top:10px;font-size:1.0625rem}
+.me{display:grid;gap:26px;justify-items:start;padding-bottom:clamp(64px,8vw,120px)}.me h2{margin:0;max-width:18ch}.me p{font-size:clamp(1.15rem,1.7vw,1.5rem);color:var(--soft);max-width:34em}
+footer{border-top:1px solid var(--line);padding:26px var(--pad) 34px;color:var(--soft);display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between;font-size:.95rem}footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:740px){
+ .top .film{aspect-ratio:4/5;width:min(100%,calc((100svh - 190px)*4/5))}
+ .hello{flex-direction:column;align-items:stretch;gap:18px;padding:20px var(--pad) 26px}.hello p{margin-top:4px;font-size:1.0625rem}.hello .btns{display:grid}
+ .film{aspect-ratio:4/5}section .film{margin-inline:calc(var(--pad)*-1);border-radius:0}
+ .big figure,.three{grid-template-columns:minmax(0,1fr)}.big figure{gap:22px}.big figure:nth-child(even) .film{order:0}.three{gap:56px}.me .btn{width:100%}.me .btns{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film video{transition:none}}
 </style>
 </head>
-<body id="ew-portfolio">
-<a href="#content" class="skip">Skip to content</a>
-<header class="wrap top" id="top">
-  <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OCA0MiI+CjxwYXRoIGZpbGw9IiMxODNkZDkiIGQ9Ik0wIDVoMTNsOCAyMi01IDEzaC0zeiIvPgo8cGF0aCBmaWxsPSIjMDkyNjllIiBkPSJNMTMgNDBsOC0xMy00LTEweiIvPgo8cGF0aCBmaWxsPSIjMzQ1YmZmIiBkPSJNMTMgNDBMMjUgNWgxMkwyNSA0MHoiLz4KPHBhdGggZmlsbD0iIzEzMzVjOCIgZD0iTTI1IDVoMTJsNyAyMi01IDEzaC0yeiIvPgo8cGF0aCBmaWxsPSIjMDgyMDliIiBkPSJNMzcgNDBsNy0xMy00LTExeiIvPgo8cGF0aCBmaWxsPSIjMzE1OGZmIiBkPSJNMzcgNDBMNDcgNWwxMS01LTExIDQweiIvPgo8L3N2Zz4K" alt="" width="50" height="38">Ezra Whitney</a>
-  <nav id="nav" aria-label="Main"><a href="#builds">3D builds</a><a href="#demo">Demos</a><a href="#work">Shop tools</a><a href="#about">About</a></nav>
-  <a class="pdf" aria-label="Download portfolio PDF" href="Ezra-Whitney-Showcase.pdf" download="Ezra-Whitney-Showcase.pdf"><i data-i="download"></i><span>Download PDF</span></a>
-  <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i data-i="menu"></i></button>
+<body>
+<a class="skip" href="#jobs">Skip to the films</a>
+<header class="top" id="top">
+<div class="film" data-t="A motorcycle comes apart down to the last bolt and runs again. Then a storm of shop paperwork turns into one simple tool." data-tall="a/hero-tall.2e8b5327.mp4" data-wide="a/hero-wide.6fa6e285.mp4"><picture><source media="(max-width:740px)" srcset="a/hero-tall.98f3eaa0.jpg"><img src="a/hero-wide.3913ad6e.jpg" alt="A motorcycle comes apart down to the last bolt and runs again. Then a storm of shop paperwork turns into one simple tool." fetchpriority=high></picture><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Pause"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.500 3.300A1 1 0 0 0 7 4.200Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div>
+<div class="hello"><div><h1>Ezra Whitney</h1><p>I’m an aircraft mechanic who builds software.</p></div>
+<div class="btns"><a class="btn" href="play.html">Try it yourself</a></div></div>
 </header>
-<main id="content">
- <section class="hero live wrap" id="builds" aria-labelledby="pitch">
-  <div class="intro">
-   <h1 id="pitch">I turn messy<br>workflows into<br>simple tools<span>.</span></h1>
-   <p>I’m an aircraft mechanic who builds software. Show me where a job gets stuck and I’ll show you what I’d change.</p>
-   <div class="actions"><a id="try" class="button primary" href="#demo"><i data-i="play"></i>Try a shop demo</a><a class="button plain" href="#work">What I’ve built</a></div>
-  </div>
-  <div class="rig">
-   <div id="stage"><img src="a/r1.0947c7ba.webp" alt="Black 2009 Yamaha R1 model"></div>
-   <div id="modelTabs" class="builds" role="group" aria-label="Choose a model">
-    <button data-build="r1" aria-pressed="true"><i data-i="moto"></i>Motorcycle</button>
-    <button data-build="car" aria-pressed="false"><i data-i="truck"></i>Project car</button>
-    <button data-build="panel" aria-pressed="false"><i data-i="plane"></i>Panel</button>
-    <button data-build="turbo" aria-pressed="false"><i data-i="turbo"></i>Turbo</button>
-   </div>
-   <div id="controlRow">
-    <label class="apart">Take it apart<input type="range" id="apart" value="0" min="0" max="100"><output id="reading" for="apart">0%</output></label>
-    <div class="deck">
-     <button class="key" id="run" aria-pressed="false"><i data-i="play"></i>Run engine</button>
-     <button class="key" id="bolts" aria-pressed="false"><i data-i="bolt"></i>Show fasteners</button>
-     <button class="key" id="tires" aria-pressed="false" hidden>Fit 37″ tires</button>
-     <button class="key" id="homeView" aria-label="Reset model" title="Reset model"><i data-i="reset"></i></button>
-    </div>
-   </div>
-   <p id="viewerTip" role="status">Drag to rotate or use the arrow keys.</p>
-  </div>
- </section>
- <section class="wrap captionBox" aria-labelledby="head">
-  <div><p id="modelName">2009 Yamaha R1</p><h2 id="head">See the parts behind the job.</h2></div>
-  <div><p id="say"></p><p class="limits">Illustrative model with estimated dimensions. Verify specifications before use.</p></div>
- </section>
- <section id="demo" class="demo" aria-labelledby="problem">
-  <div class="wrap">
-   <div class="pitch">
-    <div>
-     <div class="casebar"><div class="kicker"><i data-i="cursor"></i>Interactive concept</div><button type="button" class="reset" id="reset" title="Reset demo" aria-label="Reset demo"><i data-i="reset"></i><span>Reset</span></button></div>
-     <h2 id="problem" tabindex="-1"></h2><p id="situation" class="lead"></p>
-    </div>
-  <div class="showcase" role="region" aria-label="Illustrated demos">
-    <div class="visual">
-     <div class="scene" id="scene">
-      <img class="art current" width="1536" height="1024" src="a/car.db378887.webp" alt="A cobalt sports car folded from repair forms">
-      <img class="art" loading="lazy" width="1536" height="1024" src="a/plane.338d118e.webp" alt="A blue paper airplane unfolding into equipment records" aria-hidden="true">
-      <img class="art" loading="lazy" width="1536" height="1024" src="a/digger.75a363cf.webp" alt="A paper excavator made of blue folds and job sheets" aria-hidden="true">
-      <div id="paper" aria-hidden="true"></div>
-     </div>
-    </div>
-    <div class="switches" aria-label="Choose an industry" role="group">
-     <button data-case="0" aria-pressed="true"><i data-i="car"></i>Auto repair</button>
-     <button data-case="1" aria-pressed="false"><i data-i="plane"></i>Aviation</button>
-     <button data-case="2" aria-pressed="false"><i data-i="hat"></i>Construction</button>
-    </div>
-  </div>
-
-   </div>
-   <div id="station"></div>
-   <div class="under"><p id="impact"></p><span>Fictional job data</span></div>
-   <div class="bridge"><h3 id="otherIndustry"></h3><p id="otherIdea"></p></div>
-   <p id="notice" class="sr" role="status"></p>
-  </div>
- </section>
- <section class="wrap approach" id="work" aria-labelledby="how">
-  <div class="aside"><h2 id="how">What I’ve built for a repair station<span>.</span></h2><p>On an aircraft, the order of the work matters. I built these tools around the way a technician actually moves through a job.</p></div>
-  <div class="method">
-   <article><i data-i="plane"></i><div><h3>Avionics upgrade planner</h3><p>Before quoting an upgrade, the shop needs to know what’s already installed. My planner brings equipment records, eligibility checks, and weight and balance information into the same job.</p></div></article>
-   <article><i data-i="file"></i><div><h3>Vendor certificate tracker</h3><p>When someone needs a certificate, they can look it up by vendor instead of searching through old messages and attachments.</p></div></article>
-   <article><i data-i="check"></i><div><h3>Inspection checklists</h3><p>I arranged the checks in the order the aircraft comes apart. When a technician opens a section, the relevant items are together.</p></div></article>
-  </div>
- </section>
- <section class="about" id="about" aria-labelledby="me">
-  <div class="wrap bio">
-   <div><h2 id="me">I’m Ezra Whitney<span>.</span></h2>
-    <p>I’ve worked in aircraft maintenance and restaurant service. In both, one missing detail can leave the next person waiting.</p>
-    <p>I follow a real job from request to invoice, then use AI coding tools to prototype a fix. I’d test it with your team on the awkward cases and compare wait times, repeat calls, or corrections against the old process.</p>
-    <div class="loc"><i data-i="pin"></i>Traverse City, Michigan · Open to remote work</div>
-   </div>
-   <div class="contact"><h3>What’s slowing your team down?</h3><p>Bring one real example to an interview. I’ll walk through what I’d change, what I’d leave alone, and how we’d know it helped.</p><p class="small">You’ll find my contact details on my résumé.</p>
-   <a class="button primary" href="Ezra-Whitney-Showcase.pdf" download="Ezra-Whitney-Showcase.pdf"><i data-i="download"></i>Download portfolio PDF</a></div>
-  </div>
- </section>
+<main>
+<section id="jobs" aria-labelledby="h-jobs"><h2 id="h-jobs">Here’s how I’d fix a stuck job.</h2><div class="big">
+<figure><div class="film" data-t="Example. A car is stuck on a lift waiting for a phone call. The customer taps Approve on a phone and the repair gets going." data-tall="a/auto-tall.957f09e7.mp4" data-wide="a/auto-wide.33edc82a.mp4"><picture><source media="(max-width:740px)" srcset="a/auto-tall.8a033455.jpg"><img src="a/auto-wide.64e025f8.jpg" alt="Example. A car is stuck on a lift waiting for a phone call. The customer taps Approve on a phone and the repair gets going." loading=lazy></picture><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Pause"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.500 3.300A1 1 0 0 0 7 4.200Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><figcaption><h3>Waiting on a phone call</h3><p>The customer says yes from their phone, and the shop sees it right away.</p></figcaption></figure>
+<figure><div class="film" data-t="Example. Two records show serial numbers 4728 and 4782. The mismatch is caught and corrected before the unit goes in the airplane." data-tall="a/serial-tall.b58bbed6.mp4" data-wide="a/serial-wide.37174597.mp4"><picture><source media="(max-width:740px)" srcset="a/serial-tall.afcd2f11.jpg"><img src="a/serial-wide.5576ffbd.jpg" alt="Example. Two records show serial numbers 4728 and 4782. The mismatch is caught and corrected before the unit goes in the airplane." loading=lazy></picture><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Pause"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.500 3.300A1 1 0 0 0 7 4.200Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><figcaption><h3>Two records that don’t match</h3><p>The tool catches it before the wrong number spreads.</p></figcaption></figure>
+<figure><div class="film" data-t="Example. A drain trench grows from 80 to 100 feet. One approval updates the crew and the price." data-tall="a/trench-tall.b8ff0120.mp4" data-wide="a/trench-wide.a0142aba.mp4"><picture><source media="(max-width:740px)" srcset="a/trench-tall.e7ce4a49.jpg"><img src="a/trench-wide.8ad43b09.jpg" alt="Example. A drain trench grows from 80 to 100 feet. One approval updates the crew and the price." loading=lazy></picture><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Pause"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.500 3.300A1 1 0 0 0 7 4.200Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><figcaption><h3>The job changed and the quote didn’t</h3><p>One yes updates the crew, the quote and the bill.</p></figcaption></figure>
+</div></section>
+<section aria-labelledby="h-real"><h2 id="h-real">Tools I’ve built for a real shop.</h2><div class="three">
+<figure><div class="film" data-t="An airplane instrument panel comes apart, hundreds of documents stack up, and the panel goes back together lit up." data-tall="a/planner-tall.b48f4881.mp4" data-wide="a/planner-tall.b48f4881.mp4" data-only=tall><picture><img src="a/planner-tall.fb8af242.jpg" alt="An airplane instrument panel comes apart, hundreds of documents stack up, and the panel goes back together lit up." loading=lazy></picture><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Pause"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.500 3.300A1 1 0 0 0 7 4.200Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><figcaption><h3>Avionics upgrade planner</h3><p>Plans the whole job, from what fits to the FAA form.</p></figcaption></figure>
+<figure><div class="film" data-t="A storm of certificates snaps into one tidy wall, and the out of date ones light up." data-tall="a/certs-tall.2f4a6467.mp4" data-wide="a/certs-tall.2f4a6467.mp4" data-only=tall><picture><img src="a/certs-tall.d27be0ef.jpg" alt="A storm of certificates snaps into one tidy wall, and the out of date ones light up." loading=lazy></picture><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Pause"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.500 3.300A1 1 0 0 0 7 4.200Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><figcaption><h3>Vendor certificates</h3><p>Everything in one place, with missing and expired papers flagged.</p></figcaption></figure>
+<figure><div class="film" data-t="An airplane comes apart in order from nose to tail, with a checklist page for each step, then goes back together." data-tall="a/checks-tall.c88908cd.mp4" data-wide="a/checks-tall.c88908cd.mp4" data-only=tall><picture><img src="a/checks-tall.84194aa5.jpg" alt="An airplane comes apart in order from nose to tail, with a checklist page for each step, then goes back together." loading=lazy></picture><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Pause"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.500 3.300A1 1 0 0 0 7 4.200Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><figcaption><h3>Inspection checklists</h3><p>Every check, in the order the airplane comes apart.</p></figcaption></figure>
+</div></section>
+<section class="me" aria-labelledby="h-me"><h2 id="h-me">What’s slowing your team down?</h2>
+<p>Bring me one real example and I’ll show you what I’d change. My contact details are on my résumé.</p>
+<div class="btns"><a class="btn" href="play.html">Try it yourself</a><a class="btn alt" href="Ezra-Whitney-Showcase.pdf">Portfolio PDF</a></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OCA0MiI+CjxwYXRoIGZpbGw9IiMxODNkZDkiIGQ9Ik0wIDVoMTNsOCAyMi01IDEzaC0zeiIvPgo8cGF0aCBmaWxsPSIjMDkyNjllIiBkPSJNMTMgNDBsOC0xMy00LTEweiIvPgo8cGF0aCBmaWxsPSIjMzQ1YmZmIiBkPSJNMTMgNDBMMjUgNWgxMkwyNSA0MHoiLz4KPHBhdGggZmlsbD0iIzEzMzVjOCIgZD0iTTI1IDVoMTJsNyAyMi01IDEzaC0yeiIvPgo8cGF0aCBmaWxsPSIjMDgyMDliIiBkPSJNMzcgNDBsNy0xMy00LTExeiIvPgo8cGF0aCBmaWxsPSIjMzE1OGZmIiBkPSJNMzcgNDBMNDcgNWwxMS01LTExIDQweiIvPgo8L3N2Zz4K" alt="" width="40" height="32">Ezra Whitney</a><a href="#top">Back to top</a></footer>
-<script src="a/demos.c6200fe1.js"></script>
-<script src="a/viewer.6251bb13.js"></script>
-<script src="a/autoplay.bf2dafed.js"></script>
-</body></html>
-
-<!--
-The MIT License
-
-Copyright © 2010-2026 three.js authors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-Copyright 2016 The Inter Project Authors
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
-
-PREAMBLE
- The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
- Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-   in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-   redistributed and/or sold with any software, provided that each copy
-   contains the above copyright notice and this license. These can be
-   included either as stand-alone text files, human-readable headers or
-   in the appropriate machine-readable metadata fields within text or
-   binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-   Name(s) unless explicit written permission is granted by the corresponding
-   Copyright Holder. This restriction only applies to the primary font
-   name as presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-   Software shall not be used to promote, endorse or advertise any
-   Modified Version, except to acknowledge the contribution(s) of the
-   Copyright Holder(s) and the Author(s) or with their explicit written
-   permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-   must be distributed entirely under this license, and must not be
-   distributed under any other license. The requirement for fonts to
-   remain under this license does not apply to any document created
-   using the Font Software.
-
-TERMINATION
- This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
- THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE. 
-
-
--->
+<footer><span>Ezra Whitney · Traverse City, Michigan · Open to remote work</span><a href="#top">Back to top</a></footer>
+<script>
+(()=>{const phone=matchMedia('(max-width:740px)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,films=[...document.querySelectorAll('.film')];
+for(const f of films){const v=f.querySelector('video'),b=f.querySelector('button'),bar=f.querySelector('i');let held=calm,seen=0,off=true,tries=0;
+ const still=x=>{f.classList.toggle('still',x);b.setAttribute('aria-label',(x?'Play: ':'Pause: ')+f.dataset.t)};
+ const load=()=>{if(!v.src){v.src=phone||f.dataset.only?f.dataset.tall:f.dataset.wide;v.load()}};
+ const go=()=>{if(v.error){f.classList.remove('on');v.load()}load();const p=v.play();if(p)p.then(()=>still(false),e=>{if(e.name!=='AbortError')still(true)})};
+ v.muted=true;v.addEventListener('playing',()=>{f.classList.add('on');still(false)});
+ // a decoder that trips gets two more goes, then the still picture with a play button
+ v.addEventListener('error',()=>{if(!v.src)return;f.classList.remove('on');still(true);if(tries++<2&&!held&&seen>=.45)setTimeout(go,300*tries)});
+ v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.transform='scaleX('+v.currentTime/v.duration+')'});
+ b.addEventListener('click',()=>{if(v.paused){held=false;go()}else{held=true;v.pause();still(true)}});
+ still(calm);
+ new IntersectionObserver(([e])=>{if(e.isIntersecting&&!calm)load()},{rootMargin:'60% 0px'}).observe(f);
+ new IntersectionObserver(([e])=>{seen=e.intersectionRatio;if(seen>=.45&&!held){if(off){off=false;if(v.readyState)v.currentTime=0}go()}else if(seen<.2){off=true;if(!v.paused)v.pause()}},{threshold:[0,.2,.45,.7]}).observe(f);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen>=.45&&!held&&v.paused)go()})}
+// a phone in Low Power Mode refuses to start films by itself: the first touch anywhere starts the one on screen
+addEventListener('touchend',ev=>{if(ev.target.closest('.film'))return;for(const f of films){const v=f.querySelector('video'),r=f.getBoundingClientRect();if(!calm&&v.paused&&f.classList.contains('still')&&!f.classList.contains('on')&&r.top<innerHeight*.6&&r.bottom>innerHeight*.4)v.play().catch(()=>{})}},{once:true,passive:true});
+})();
+</script>
+</body>
+</html>
