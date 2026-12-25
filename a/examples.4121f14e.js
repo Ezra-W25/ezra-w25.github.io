@@ -33,7 +33,7 @@ document.querySelectorAll('[data-i]').forEach((e) => { e.innerHTML = icon(e.data
 
 const cash = (n) => '$' + n.toLocaleString('en-US'), cap = (s) => s[0].toUpperCase() + s.slice(1);
 const btn = (id, text, style = 'primary') => `<button type="button" class="button ${style}" data-do="${id}">${text}</button>`;
-const panel = (ic, name, body, cls = '') => `<section class="panel ${cls}" aria-label="${name}"><div class="panelhead">${icon(ic)}<strong>${name}</strong></div><div class="inside">${body}</div></section>`;
+const panel = (ic, name, body, cls = '') => `<section class="panel ${cls}" aria-label="${name}"${cls === 'result' ? ' tabindex="-1"' : ''}><div class="panelhead">${icon(ic)}<strong>${name}</strong></div><div class="inside">${body}</div></section>`;
 const badge = (text, kind) => `<p class="badge ${kind}">${icon(kind === 'good' ? 'done' : 'time')}<span>${text}</span></p>`;
 const line = (ic, name, value) => `<div class="line"><span class="stamp">${icon(ic)}</span><div><b>${name}</b><span>${value}</span></div></div>`;
 // the four places the answer will fill, without words
@@ -48,10 +48,10 @@ const jobs = [
   { name: 'Cabin air filter', about: 'Filter and installation', cost: 48 },
 ];
 const outcome = { // [brakes, filter]
-  '1,0': { job: 'Replace the front brakes.', parts: 'Front pads and two rotors', next: 'Ask about the filter next time.', why: 'One tap gives the mechanic a job list and a parts list. The filter stays off the bill, and the shop has a reminder to ask about it later.' },
-  '0,1': { job: 'Replace the cabin air filter.', parts: 'One cabin air filter', next: 'Ask about the brakes next time.', why: 'One tap gives the mechanic a job list and a parts list. The brakes stay off the bill, and the shop has a reminder to ask about them later.' },
-  '1,1': { job: 'Replace the brakes and filter.', parts: 'Front pads, two rotors and a cabin air filter', next: 'Let the customer know when the car is ready.', why: 'One tap gives the mechanic one job list and one parts list for both repairs. The shop has a reminder to call when the car is ready.' },
-  '0,0': { job: 'No work approved.', parts: 'None', next: 'Ask about both repairs next time.', why: 'The mechanic knows not to start. Nothing goes on the bill, and the shop has a reminder to ask about both repairs later.' },
+  '1,0': { job: 'Replace the front brakes.', parts: 'Front pads and two rotors', when: 'Next visit', next: 'Ask about the filter.', why: 'One tap gives the mechanic a job list and a parts list. The filter stays off the bill, and the shop has a reminder to ask about it later.' },
+  '0,1': { job: 'Replace the cabin air filter.', parts: 'One cabin air filter', when: 'Next visit', next: 'Ask about the brakes.', why: 'One tap gives the mechanic a job list and a parts list. The brakes stay off the bill, and the shop has a reminder to ask about them later.' },
+  '1,1': { job: 'Replace the brakes and filter.', parts: 'Front pads, two rotors and a cabin air filter', when: 'Next step', next: 'Let the customer know when the car is ready.', why: 'One tap gives the mechanic one job list and one parts list for both repairs. The shop has a reminder to call when the car is ready.' },
+  '0,0': { job: 'No work approved.', parts: 'None', when: 'Next visit', next: 'Ask about both repairs.', why: 'The mechanic knows not to start. Nothing goes on the bill, and the shop has a reminder to ask about both repairs later.' },
 };
 const repair = {
   title: 'Which repairs would you approve?', field: 'Car repair',
@@ -64,10 +64,10 @@ const repair = {
     const left = `<fieldset><legend class="sr">Repairs to approve</legend>${rows}</fieldset>` + sum(s.done ? 'You approved' : 'Your total today', total, '', s.done && total > 0) +
       (s.done ? btn('change', 'Change my choice', 'plain') : btn('approve', total ? `Approve ${cash(total)} in this demo` : 'Skip both for now'));
     const right = s.done
-      ? badge(total ? 'The customer answered' : 'The customer skipped both', total ? 'good' : 'wait') + line('tool', 'Today’s job', o.job) + line('box', 'Parts needed', o.parts) + line('bill', 'Approved total', cash(total)) + line('bell', 'Next step', o.next)
+      ? badge(total ? 'The customer answered' : 'The customer skipped both', total ? 'good' : 'wait') + line('tool', 'Today’s job', o.job) + line('box', 'Parts needed', o.parts) + line('bill', 'Approved total', cash(total)) + line('bell', o.when, o.next)
       : '<div class="state">' + badge('Waiting for the customer', 'wait') + '<p class="idle">No work approved yet.</p></div>' + soon;
     return { left: panel('phone', 'What the customer sees', left, 'phone'), right: panel('screen', 'What the mechanic sees', right, 'result'), why: s.done ? o.why : '', done: s.done, joined: s.done && total > 0,
-      say: s.done ? `The mechanic now sees: ${o.job} Parts needed: ${o.parts}. Approved total: ${cash(total)}. Next step: ${o.next}` : `Your total today is ${cash(total)}.` };
+      say: s.done ? `The mechanic now sees: ${o.job} Parts needed: ${o.parts}. Approved total: ${cash(total)}. ${o.when}: ${o.next}` : `Your total today is ${cash(total)}.` };
   },
   act(s, a) { if (a === 'approve') s.done = true; if (a === 'change') s.done = false; },
 };
@@ -120,7 +120,7 @@ const extra = {
 const cases = [repair, number, extra];
 function mount(root) {
   const slot = (n) => root.querySelector(`[data-slot=${n}]`), put = (n, v) => { const e = slot(n); if (e) e.textContent = v; };
-  const station = slot('station'), state = cases.map((c) => c.start()); let now = 0, locked = 0;
+  const station = slot('station'), state = cases.map((c) => c.start()); let now = 0, locked = 0, settled = 0;
   function render(speak, focus) {
     const v = cases[now].view(state[now]);
     station.innerHTML = v.left + v.right + (v.joined ? wire : ''); put('why', v.why); root.classList.toggle('done', v.done);
@@ -136,25 +136,29 @@ function mount(root) {
     render(false); if (speak) put('notice', c.field + '. ' + c.title);
   }
   function restart() { state[now] = cases[now].start(); render(false); put('notice', 'Started over.'); }
+  const bar = () => (document.querySelector('.bar')?.offsetHeight || 0) + 8, glide = (by) => { if (Math.abs(by) > 3) scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  // whoever goes back to choosing sees the question and every choice again
+  const again = () => { const q = root.closest('section').querySelector('.ask').getBoundingClientRect(), c = station.firstElementChild.getBoundingClientRect(); if (q.top < bar() || c.bottom > innerHeight) glide(q.top - bar()); };
   let finger = false; // iPads count every tap as a first one
   root.addEventListener('pointerdown', (e) => { finger = e.pointerType === 'touch'; }, true);
+  // the next step slides to where the finger just was: the second half of a double tap must not follow it
+  root.addEventListener('click', (e) => { if (e.detail && performance.now() < settled && e.target.closest('.after a')) e.preventDefault(); }, true);
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]'); if (!b || b.disabled || !station.contains(b)) return;
     if (performance.now() < locked && (e.detail > 1 || finger) && !/^(less|more)$/.test(b.dataset.do)) return; // the second half of a double tap must not undo the first
-    const a = b.dataset.do; cases[now].act(state[now], a); locked = performance.now() + 500;
-    const v = render(true, `[data-do="${a}"]:not(:disabled)`);
-    // on a phone the answer sits right under the button: show both screens whole when they fit, else bring the answer into view
-    if (!v.done) return;
-    const top = station.firstElementChild.getBoundingClientRect().top, r = station.querySelector('.result').getBoundingClientRect(), bar = (document.querySelector('.bar')?.offsetHeight || 0) + 8;
-    let by = 0;
-    if (!matchMedia('(max-width:740px),(max-height:500px)').matches) by = Math.max(0, Math.min(slot('why').parentElement.getBoundingClientRect().bottom + 16 - innerHeight, Math.min(top, r.top) - bar)); // on a computer the screens stay, and what comes under them moves into view
-    else if (r.bottom - top + bar + 8 <= innerHeight) by = top - bar;
-    else if (r.top < bar || r.top + Math.min(r.height, 330) > innerHeight) by = Math.min(r.top - 90, r.bottom - innerHeight + 16);
-    if (by) scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    const a = b.dataset.do, was = root.classList.contains('done'); cases[now].act(state[now], a); locked = performance.now() + 500;
+    const v = render(true, a === 'change' ? '[data-pick]' : `[data-do="${a}"]:not(:disabled)`);
+    if (!v.done) { if (was) again(); return; }
+    settled = performance.now() + 900;
+    const shop = station.querySelector('.result'); if (e.isTrusted && !e.detail) shop.focus({ preventScroll: true }); // by keyboard: on to the answer, so a second Enter does not take it back
+    // the whole answer comes into view, with the words and the next step under it. Its own top never goes under the bar; in a very low window it starts right there
+    if (innerHeight <= 500) return glide(shop.querySelector('.badge').getBoundingClientRect().top - bar());
+    const r = shop.getBoundingClientRect(), top = matchMedia('(max-width:740px)').matches ? r.top : Math.min(station.firstElementChild.getBoundingClientRect().top, r.top);
+    glide(Math.max(0, Math.min(slot('why').parentElement.getBoundingClientRect().bottom + 16 - innerHeight, top - bar())));
   });
   root.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter' && e.target.closest('[data-do]') && !/^(less|more)$/.test(e.target.closest('[data-do]').dataset.do)) e.preventDefault(); }); // a held Enter must not answer twice
   root.addEventListener('change', (e) => { const i = e.target.dataset?.pick; if (i === undefined) return; state[0].pick[i] = e.target.checked ? 1 : 0; render(true, `[data-pick="${i}"]`); });
-  root.querySelector('[data-restart]')?.addEventListener('click', restart);
+  root.querySelector('[data-restart]')?.addEventListener('click', () => { restart(); again(); });
   choose(0, false); root.classList.add('live');
   return { choose, restart, station, get now() { return now; }, root };
 }
@@ -166,6 +170,7 @@ if (menu && nav) {
   const open = (on) => { menu.setAttribute('aria-expanded', String(on)); nav.classList.toggle('open', on); menu.innerHTML = icon(on ? 'close' : 'menu'); };
   menu.onclick = () => open(!nav.classList.contains('open'));
   document.addEventListener('click', (e) => { if (!e.composedPath().includes(menu)) open(false); });
+  nav.addEventListener('focusout', (e) => { if (e.relatedTarget && e.relatedTarget !== menu && !nav.contains(e.relatedTarget)) open(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { open(false); menu.focus(); } });
 }
 })();
