@@ -176,7 +176,7 @@ dialog.more:after{content:"";position:absolute;right:0;top:61px;bottom:0;width:6
 /* the invitation, on the same blue as the example */
 .ask-me{background:radial-gradient(60vw 420px at 20% 100%,#1a40cc,#0a269e00) var(--deep);color:#fff;padding-block:46px;scroll-margin-top:-16px}
 .ask-me h2{font-size:var(--t1);letter-spacing:-.035em;line-height:1.04;margin-left:-.04em}.ask-me .lead{color:var(--on)}
-.lift{display:block;margin-bottom:14px;color:#fff;font-size:var(--t3);font-weight:700;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}.ask-me .halves>div{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.ask-me .row{margin-top:6px}.ask-me .lead{flex:1 0 100%}.fallback,.place{flex:1 0 100%}.fallback{font-weight:600}.place{color:var(--on);margin-top:-8px;text-wrap:balance}
+.lift{display:block;margin-bottom:14px;color:#fff;font-size:var(--t3);font-weight:700;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}.ask-me .halves>div{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.ask-me .row{margin-top:6px}.ask-me .lead{flex:1 0 100%}.reach,.place{flex:1 0 100%}.reach{font-weight:600}.reach a{text-underline-offset:4px;text-decoration-thickness:1.5px;overflow-wrap:anywhere}.place{color:var(--on);margin-top:-8px;text-wrap:balance}
 .ask-me .primary{background:#fff;color:#0b237e}.ask-me .primary:hover{background:#e2eaff}.ask-me .plain{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #8fa5e6}.ask-me .plain:hover{box-shadow:inset 0 0 0 1.5px #fff}.ask-me :focus-visible{outline-color:#c6d5ff}
 footer{padding-block:4px}footer .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;align-items:center;color:var(--body);font-size:var(--t6)}footer span{text-wrap:balance}
 
@@ -269,7 +269,7 @@ details{border-bottom:1px solid var(--line);margin-top:28px}summary{cursor:point
  .how{padding-block:30px 24px}.steps{grid-template-columns:minmax(0,1fr);margin:14px 0 0;row-gap:10px}.steps li{min-height:32px;padding:4px 0 0 46px;font-size:var(--t6)}.steps li:before{width:32px;height:32px;font-size:var(--t6)}.steps li:not(:last-child):after{left:15px;right:auto;top:32px;bottom:-10px;width:2px;height:auto}
  .next{margin-top:24px}.here p{margin-top:6px}.here .more{display:grid;gap:2px;margin-top:14px}
  .show .door{width:auto}.show{display:block;justify-items:normal;text-align:center}.door{margin:-6px calc(var(--pad)*-1) 0}.door .button{margin-top:-9px;width:calc(100% - 2*var(--pad))}
- .ask-me{padding-block:28px}.ask-me h2{font-size:2rem}.ask-me .halves>div{display:block;margin-top:12px}.lift{margin-bottom:8px}.fallback{margin-top:8px}.place{margin-top:4px}.ask-me .row{display:grid;gap:10px;margin-top:16px}
+ .ask-me{padding-block:28px}.ask-me h2{font-size:2rem}.ask-me .halves>div{display:block;margin-top:12px}.lift{margin-bottom:8px}.reach{margin-top:14px}.place{margin-top:2px}.ask-me .row{display:grid;gap:10px;margin-top:16px}
  footer{padding-block:5px}footer .wrap{line-height:1.45}footer span{flex:1 1 200px}footer .link{flex:none;max-width:100%}
  .page{padding-block:28px 24px}.switches{gap:10px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(max(4rem,26%),1fr))}.switches button{border-radius:12px}.switches img{height:76px;padding:6px}.switches span{font-size:var(--t6);flex:1;padding:7px 4px}.switches i{display:none}
  .demo{padding-top:28px}.reel .film{aspect-ratio:4/5}.reels{row-gap:28px}.reels .think div{margin-top:12px}.places{gap:18px}
@@ -283,4 +283,4 @@ details{border-bottom:1px solid var(--line);margin-top:28px}summary{cursor:point
 /* the smallest phones: the name, the titles and the badges stay on one line */
 @media(max-width:360px){.result .panelhead,.badge{gap:7px;padding-inline:11px}.tools.touring .autopill{width:44px;padding:0;gap:0;font-size:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.button:active,.pill:active{transform:none!important}#stage.waiting:after{animation:none}}
-@media print{*{transition:none!important}.bar,.film,.tools,#menu{display:none!important}.ask-me,.field{background:#fff;color:#000}:is(.field,.ask-me) :is(.lead,.lead p,.intro,.lift,.place,.fallback,.after p,.button){color:#000!important}}
+@media print{*{transition:none!important}.bar,.film,.tools,#menu{display:none!important}.ask-me,.field{background:#fff;color:#000}:is(.field,.ask-me) :is(.lead,.lead p,.intro,.lift,.place,.reach,.after p,.button){color:#000!important}}
