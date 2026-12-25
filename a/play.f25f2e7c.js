@@ -8,7 +8,10 @@ const quiet = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const names = ['repair', 'number', 'extra-work'], from = (h) => h === '#station' ? 0 : names.indexOf(h.slice(1));
 const box = $('#station');
 const land = () => { const n = from(location.hash); if (n < 0) return; tours.example.stop(); ex.choose(n, false); box.scrollIntoView({ block: 'start', behavior: 'instant' }); };
-document.querySelectorAll('.switches [data-case]').forEach((b) => b.addEventListener('click', () => { tours.example.stop(); ex.choose(+b.dataset.case); history.replaceState(null, '', '#' + names[+b.dataset.case]); }));
+document.querySelectorAll('.switches [data-case]').forEach((b) => b.addEventListener('click', (e) => {
+  tours.example.stop(); ex.choose(+b.dataset.case); history.replaceState(null, '', '#' + names[+b.dataset.case]);
+  if (e.detail && ex.station.getBoundingClientRect().top > innerHeight - 160) box.scrollIntoView({ block: 'start', behavior: quiet ? 'instant' : 'smooth' }); // in a low window the example stands below the edge
+}));
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href]'); if (a?.matches('.skip')) { e.preventDefault(); box.scrollIntoView({ block: 'start', behavior: 'instant' }); $('#title').focus({ preventScroll: true }); return; } if (a && a.hash && a.pathname === location.pathname && from(a.hash) >= 0) { e.preventDefault(); history.pushState(null, '', a.hash); land(); $('#title').focus({ preventScroll: true }); } });
 addEventListener('hashchange', land); addEventListener('popstate', () => { if (location.hash) land(); else { tours.example.stop(); ex.choose(0, false); } });
 
@@ -39,9 +42,10 @@ for (const t of ['click', 'change', 'keydown']) $('.example').addEventListener(t
 
 // ---- the 3D models: a still picture until someone asks, then about 1 to 3 MB per model
 const stage = $('#stage'), rig = $('.rig'), tip = $('#viewerTip'), tabs = [...document.querySelectorAll('[data-build]')], still = stage.querySelector('img'), start = $('#start3d');
+const run = $('#run'), bolts = $('#bolts'), tires = $('#tires'), slider = $('#apart');
 let asked = false, up = false, broken = false;
 const tab = (id) => tabs.find((b) => b.dataset.build === id);
-const show = (id) => { const d = document.querySelector(`[data-model="${id}"]`); tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.build === id))); still.src = d.dataset.still; still.alt = d.dataset.alt; $('#modelName').textContent = d.dataset.name; $('#head').textContent = d.dataset.title; $('#say').textContent = d.textContent; };
+const show = (id) => { const d = document.querySelector(`[data-model="${id}"]`); tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.build === id))); still.src = d.dataset.still; still.alt = d.dataset.alt; $('#modelName').textContent = d.dataset.name; $('#head').textContent = d.dataset.title; $('#say').textContent = d.textContent; if (!up) { run.hidden = id !== 'r1' && id !== 'turbo'; bolts.hidden = id !== 'r1'; tires.hidden = id !== 'car'; } };
 const ready = (id) => () => stage.classList.contains('ready') && stage.getAttribute('aria-busy') === 'false' && tab(id).getAttribute('aria-pressed') === 'true';
 function fail() { broken = true; stage.classList.remove('waiting'); stage.classList.add('failed'); $('#controlRow').hidden = true; start.hidden = true; $('#tour').hidden = true; $('#modelTabs').hidden = false; tip.textContent = 'The 3D view can’t run here, so these are still pictures. Pick a model to see it and read what it’s for.'; }
 window.ewModelFail = fail; window.ewShow = show;
@@ -51,14 +55,13 @@ function wake(id) { // resolves when the viewer has the model on screen
   if (broken) { show(id); return Promise.reject(new Error('no 3D')); }
   return new Promise((ok, no) => {
     const end = performance.now() + 45000, poll = () => { if (broken) return no(new Error('no 3D')); if (ready(id)()) return ok(); if (performance.now() > end) return no(new Error('slow')); setTimeout(poll, 120); };
-    if (!asked) { asked = true; window.ewFirstModel = id; stage.classList.add('waiting'); start.hidden = true; $('#controlRow').hidden = false; tip.textContent = 'Getting the model ready…'; const s = document.createElement('script'); s.src = document.querySelector('[data-viewer]').dataset.viewer; s.onload = () => { up = true; }; s.onerror = () => { asked = false; stage.classList.remove('waiting'); start.hidden = false; $('#controlRow').hidden = true; tip.textContent = 'The model didn’t load. Check the connection and try again.'; no(new Error('load')); }; document.body.append(s); }
+    if (!asked) { asked = true; window.ewFirstModel = id; stage.classList.add('waiting'); start.hidden = true; tip.textContent = 'Getting the model ready…'; const s = document.createElement('script'); s.src = document.querySelector('[data-viewer]').dataset.viewer; s.onload = () => { up = true; }; s.onerror = () => { asked = false; stage.classList.remove('waiting'); start.hidden = false; tip.textContent = 'The model didn’t load. Check the connection and try again.'; no(new Error('load')); }; document.body.append(s); }
     poll();
   });
 }
 tabs.forEach((b) => b.addEventListener('click', (e) => { if (up && !broken) return; e.stopImmediatePropagation(); const id = b.dataset.build; show(id); if (asked) window.ewFirstModel = id; else if (!broken) wake(id).catch(() => {}); }, true));
 start.onclick = () => { const id = tabs.find((b) => b.getAttribute('aria-pressed') === 'true').dataset.build; wake(id).then(() => stage.querySelector('canvas')?.focus({ preventScroll: true })).catch(() => {}); };
 new MutationObserver(() => { if (stage.classList.contains('ready') && stage.classList.contains('waiting')) stage.classList.remove('waiting'); }).observe(stage, { attributes: true, attributeFilter: ['class'] });
-const run = $('#run'), bolts = $('#bolts'), tires = $('#tires');
 tours.models = tour({ watch: stage, pill: $('#tour'), play: 'Play tour', pause: 'Pause tour', async steps(a) {
   const open = async (id) => { if (!asked) wake(id).catch(() => {}); else if (!ready(id)()) await a.press(tab(id)); await a.until(ready(id), 45000); await a.rest(900); };
   await open('r1'); await a.slide(85, 2600); await a.rest(1500); await a.slide(0, 1900); await a.rest(500);
@@ -74,6 +77,26 @@ stage.addEventListener('pointerdown', (e) => { if (!mine(e)) return; if (e.point
 stage.addEventListener('pointermove', (e) => { if (e.isTrusted && x0 !== null && Math.abs(e.clientX - x0) > 10) { x0 = null; tours.models.stop(); } }, true);
 for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { x0 = null; }, true);
 
+// the slider and the buttons are there from the start: a touch on one opens the model, then does what was asked
+const row = $('#controlRow'), early = () => !broken && !(up && stage.classList.contains('ready')), current = () => tabs.find((b) => b.getAttribute('aria-pressed') === 'true').dataset.build;
+let want = null;
+const later = (f) => { const first = !want; want = f; if (first) wake(current()).then(() => { const g = want; want = null; g(); }, () => { want = null; }); };
+row.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.id === 'tour' || !early()) return; e.stopImmediatePropagation(); later(() => b.click()); }, true);
+row.addEventListener('input', (e) => { if (e.target !== slider || !early()) return; e.stopImmediatePropagation(); const to = slider.value; slider.style.setProperty('--v', to + '%'); $('#reading').textContent = to + '%'; later(() => { slider.value = to; slider.dispatchEvent(new Event('input', { bubbles: true })); }); }, true);
+
+// once, when the model is really on screen and movement and data allow: it opens, comes apart and goes back together. Any touch stops it
+const net = navigator.connection;
+if (!quiet && !net?.saveData && !(net?.effectiveType && net.effectiveType !== '4g')) {
+  let left = false, timer = 0, on = false;
+  const end = () => { left = true; on = false; clearTimeout(timer); eye.disconnect(); for (const t of ['pointerdown', 'keydown', 'click', 'wheel']) $('#models').removeEventListener(t, stopIt, true); };
+  const stopIt = (e) => { if (e.isTrusted && !(e.type === 'keydown' && e.key === 'Tab') && !(e.type === 'wheel') && !(e.type === 'pointerdown' && e.pointerType === 'touch' && !e.target.closest('button,input'))) end(); };
+  const drift = () => { if (!on) return; const t0 = performance.now(), step = (now) => { if (!on) return; const p = Math.min(1, (now - t0) / 5200); slider.value = Math.round(72 * Math.sin(p * Math.PI) ** 2); slider.dispatchEvent(new Event('input', { bubbles: true })); if (p < 1) requestAnimationFrame(step); else end(); }; requestAnimationFrame(step); };
+  const eye = new IntersectionObserver(([e]) => { clearTimeout(timer); if (left || on || e.intersectionRatio < .6) return; timer = setTimeout(() => { if (left || asked || tours.models.on) return end(); on = true; eye.disconnect(); wake('r1').then(() => setTimeout(drift, 500), end); }, 900); }, { threshold: [0, .6] });
+  for (const t of ['pointerdown', 'keydown', 'click']) $('#models').addEventListener(t, stopIt, true);
+  eye.observe(stage);
+}
+
 show('r1');
+if (location.hash === '#more') ex.choose(1, false); // "Try more examples": the first one was on the front page
 if (from(location.hash) >= 0) { land(); addEventListener('load', () => { if (scrollY < 5 || Math.abs(box.getBoundingClientRect().top) > 120) land(); }, { once: true }); }
 })();

@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Examples of custom software | Ezra Whitney</title>
 <meta name="description" content="Pick a sample job and make a choice. See what the other person gets. These examples use made-up details.">
+<script>document.documentElement.className="js"</script>
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1OCA0MiI+CjxwYXRoIGZpbGw9IiMxODNkZDkiIGQ9Ik0wIDVoMTNsOCAyMi01IDEzaC0zeiIvPgo8cGF0aCBmaWxsPSIjMDkyNjllIiBkPSJNMTMgNDBsOC0xMy00LTEweiIvPgo8cGF0aCBmaWxsPSIjMzQ1YmZmIiBkPSJNMTMgNDBMMjUgNWgxMkwyNSA0MHoiLz4KPHBhdGggZmlsbD0iIzEzMzVjOCIgZD0iTTI1IDVoMTJsNyAyMi01IDEzaC0yeiIvPgo8cGF0aCBmaWxsPSIjMDgyMDliIiBkPSJNMzcgNDBsNy0xMy00LTExeiIvPgo8cGF0aCBmaWxsPSIjMzE1OGZmIiBkPSJNMzcgNDBMNDcgNWwxMS01LTExIDQweiIvPgo8L3N2Zz4K">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:title" content="Examples of custom software | Ezra Whitney"><meta property="og:description" content="Pick a sample job and make a choice. See what the other person gets. These examples use made-up details."><meta property="og:url" content="https://ezra-w25.github.io/play.html"><meta property="og:image" content="https://ezra-w25.github.io/a/card.ebae84d6.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="a/site.bd7bb624.css">
+<link rel="stylesheet" href="a/site.2a72ea4d.css">
 <noscript><style>#menu{display:none!important}.bar nav{display:flex!important;position:static;flex-wrap:wrap;box-shadow:none}</style></noscript>
 </head>
 <body id="top">
@@ -20,35 +21,34 @@
  <nav id="nav" aria-label="Main"><a href="./#work">Back to my work</a><a href="#repair">Try the repair example</a><a href="#models">3D models</a></nav>
 </div></header>
 <main>
-<section class="page wrap" aria-labelledby="h-page">
- <h1 id="h-page">Which problem sounds familiar?</h1>
- <p class="lead">Pick a sample job and make a choice. See what the other person gets. These examples use made-up details.</p>
+<section class="page wrap" id="more" aria-labelledby="h-page">
+ <div class="halves head"><h1 id="h-page">Which problem sounds familiar?</h1>
+ <p class="lead">Pick a sample job and make a choice. See what the other person gets. These examples use made-up details.</p></div>
  <div class="switches" role="group" aria-label="Choose a sample job">
-  <button type="button" data-case="0" aria-pressed="true"><i data-i="car"></i>Approve a repair</button>
-  <button type="button" data-case="1" aria-pressed="false"><i data-i="plane"></i>Check a number</button>
-  <button type="button" data-case="2" aria-pressed="false"><i data-i="hat"></i>Price extra work</button>
+  <button type="button" data-case="0" aria-pressed="true"><img class="art" data-for="0" width="1536" height="1024" src="a/car.db378887.webp" alt=""><span><i data-i="car"></i>Approve a repair</span></button>
+  <button type="button" data-case="1" aria-pressed="false"><img class="art" data-for="1" width="1536" height="1024" src="a/plane.338d118e.webp" alt=""><span><i data-i="plane"></i>Check a number</span></button>
+  <button type="button" data-case="2" aria-pressed="false"><img class="art" data-for="2" width="1536" height="1024" src="a/digger.75a363cf.webp" alt=""><span><i data-i="hat"></i>Price extra work</span></button>
  </div>
 </section>
-<section class="demo" aria-labelledby="title"><div class="wrap">
+<section class="demo field" aria-labelledby="title"><div class="wrap">
  <div class="example" id="station">
-  <div class="pitch"><div>
+  <div class="halves pitch"><div>
    <span class="sample">Sample job · No real purchases</span>
-   <h2 class="ask" id="title" tabindex="-1" data-slot="title">Which repairs would you approve?</h2>
+   <h2 class="ask" id="title" tabindex="-1" data-slot="title">Which repairs would you approve?</h2></div>
    <p class="intro" data-slot="intro">The shop needs your permission to start. Choose the repairs you want, then see what the mechanic receives. This example uses made-up details.</p>
-  </div><div>
-   <img class="art" data-for="0" width="1536" height="1024" src="a/car.db378887.webp" alt="">
-   <img class="art" data-for="1" width="1536" height="1024" src="a/plane.338d118e.webp" alt="" loading="lazy" hidden>
-   <img class="art" data-for="2" width="1536" height="1024" src="a/digger.75a363cf.webp" alt="" loading="lazy" hidden>
-  </div></div>
-  <div class="station" data-slot="station"><p class="idle">Loading the example…</p><noscript><p>The examples need JavaScript. The front page explains what each one shows.</p></noscript></div>
-  <div class="after"><p data-slot="why"></p><a class="button primary" href="./#work">Back to my work</a></div>
-  <div class="tools"><button type="button" class="pill" data-restart><i data-i="reset"></i>Start over</button><button type="button" class="autopill" id="watch">Watch an example</button></div>
+  </div>
+  <div class="bench">
+  <div class="station" data-slot="station"><p class="idle">Loading the example…</p><noscript><p>The examples need JavaScript. The front page explains what each one shows.</p></noscript></div></div>
+  <div class="below"><div class="after"><p data-slot="why"></p><a class="button primary" href="./#work">Back to my work</a></div>
+  <div class="tools"><button type="button" class="pill" data-restart><i data-i="reset"></i>Start over</button><button type="button" class="autopill" id="watch">Watch an example</button></div></div>
   <p class="sr" role="status" data-slot="notice"></p>
-  <div class="think"><p class="turn">Where does your team have to enter the same information twice?</p>
+  <div class="halves reels onpage">
+   <div class="reel" data-for="0"><div class="film wide" data-play="ask" data-t="Example. A car waits on a lift. The customer approves the brakes on a phone and the mechanic gets to work." data-tall="a/auto-tall.ea2f2f3d.mp4" data-wide="a/auto-wide.72cbe0e2.mp4"><picture><source media="(max-width:740px)" srcset="a/auto-tall.e43379d4.jpg"><img src="a/auto-wide.957d15c9.jpg" alt="Example. A car waits on a lift. The customer approves the brakes on a phone and the mechanic gets to work." loading=lazy></picture><video muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Play film"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><div><h3>See it as a short film</h3><p>The shop is waiting. The customer approves the brakes. The mechanic sees what to do.</p></div></div>
+   <div class="reel" data-for="1" hidden><div class="film wide" data-play="ask" data-t="Example. Two records show serial numbers 4728 and 4782 for one display. The label settles which is right." data-tall="a/serial-tall.ee4b9247.mp4" data-wide="a/serial-wide.aa83c0f2.mp4"><picture><source media="(max-width:740px)" srcset="a/serial-tall.9a0b5962.jpg"><img src="a/serial-wide.1d6235f4.jpg" alt="Example. Two records show serial numbers 4728 and 4782 for one display. The label settles which is right." loading=lazy></picture><video muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Play film"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><div><h3>See it as a short film</h3><p>One display, two numbers. Someone checks the label, and the shop uses the number the mechanic confirmed.</p></div></div>
+   <div class="reel" data-for="2" hidden><div class="film wide" data-play="ask" data-t="Example. A trench grows from 80 to 100 feet. One approval updates the crew and the price." data-tall="a/trench-tall.8b7cf203.mp4" data-wide="a/trench-wide.595b424a.mp4"><picture><source media="(max-width:740px)" srcset="a/trench-tall.ec1cfa2d.jpg"><img src="a/trench-wide.113fe9bd.jpg" alt="Example. A trench grows from 80 to 100 feet. One approval updates the crew and the price." loading=lazy></picture><video muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Play film"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><div><h3>See it as a short film</h3><p>The extra 20 feet cost $640. The customer agrees. The crew and the bill both show 100 feet.</p></div></div>
+   <div class="think"><p class="turn">Where does your team have to enter the same information twice?</p>
    <div><h3>How I’d check whether this helps</h3><p data-slot="test"></p></div></div>
-  <div class="reel" data-for="0"><div class="film wide" data-play="ask" data-t="Example. A car waits on a lift. The customer approves the brakes on a phone and the mechanic gets to work." data-tall="a/auto-tall.ea2f2f3d.mp4" data-wide="a/auto-wide.72cbe0e2.mp4"><picture><source media="(max-width:740px)" srcset="a/auto-tall.e43379d4.jpg"><img src="a/auto-wide.957d15c9.jpg" alt="Example. A car waits on a lift. The customer approves the brakes on a phone and the mechanic gets to work." loading=lazy></picture><video muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Play film"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><div><h3>See it as a short film</h3><p>The shop is waiting. The customer approves the brakes. The mechanic sees what to do.</p></div></div>
-  <div class="reel" data-for="1" hidden><div class="film wide" data-play="ask" data-t="Example. Two records show serial numbers 4728 and 4782 for one display. The label settles which is right." data-tall="a/serial-tall.ee4b9247.mp4" data-wide="a/serial-wide.aa83c0f2.mp4"><picture><source media="(max-width:740px)" srcset="a/serial-tall.9a0b5962.jpg"><img src="a/serial-wide.1d6235f4.jpg" alt="Example. Two records show serial numbers 4728 and 4782 for one display. The label settles which is right." loading=lazy></picture><video muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Play film"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><div><h3>See it as a short film</h3><p>One display, two numbers. Someone checks the label, and the shop uses the number the mechanic confirmed.</p></div></div>
-  <div class="reel" data-for="2" hidden><div class="film wide" data-play="ask" data-t="Example. A trench grows from 80 to 100 feet. One approval updates the crew and the price." data-tall="a/trench-tall.8b7cf203.mp4" data-wide="a/trench-wide.595b424a.mp4"><picture><source media="(max-width:740px)" srcset="a/trench-tall.ec1cfa2d.jpg"><img src="a/trench-wide.113fe9bd.jpg" alt="Example. A trench grows from 80 to 100 feet. One approval updates the crew and the price." loading=lazy></picture><video muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><i></i><button type="button" aria-label="Play film"><span><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div><div><h3>See it as a short film</h3><p>The extra 20 feet cost $640. The customer agrees. The crew and the bill both show 100 feet.</p></div></div>
+  </div>
  </div>
 </div></section>
 <div class="wrap"><details><summary>Other places this could help</summary><div class="places">
@@ -58,7 +58,7 @@
 </div></details></div>
 
 <section class="models wrap" id="models" aria-labelledby="h-models">
- <div class="head"><h2 id="h-models">See how the parts fit together</h2>
+ <div class="halves head"><h2 id="h-models">See how the parts fit together</h2>
  <p class="lead">Choose a model. Drag to turn it or use the arrow keys. Move the slider to separate the parts.</p></div>
  <div id="modelTabs" class="builds" role="group" aria-label="Choose a model">
   <button type="button" data-build="r1" aria-pressed="true"><i data-i="moto"></i>Motorcycle</button>
@@ -68,40 +68,41 @@
  </div>
  <div class="rig" id="builds">
   <div class="view">
-   <div id="stage" data-viewer="a/viewer3d.d5223aa1.js"><img src="a/r1.0947c7ba.webp" alt="A black motorcycle"><button type="button" class="button primary" id="start3d">Open the 3D model</button></div>
-   <div id="controlRow" hidden>
-    <label class="apart">Separate the parts<input type="range" id="apart" value="0" min="0" max="100"><output id="reading" for="apart">0%</output></label>
-    <div class="deck">
-     <button type="button" class="pill key" id="run" aria-pressed="false" hidden><i data-i="play"></i>Start animation</button>
-     <button type="button" class="pill key" id="bolts" aria-pressed="false" hidden><i data-i="bolt"></i>Show bolts and screws</button>
-     <button type="button" class="pill key" id="tires" aria-pressed="false" hidden>Show 37-inch tires</button>
-     <button type="button" class="pill" id="homeView"><i data-i="reset"></i>Reset view</button>
-    </div>
-   </div>
+   <div id="stage" data-viewer="a/viewer3d.d5223aa1.js"><img src="a/r13d.804cd737.webp" alt="A black motorcycle"><button type="button" class="button primary" id="start3d">Open the 3D model</button></div>
    <p id="viewerTip" role="status">This is a still picture. Open the 3D model to turn it and take it apart.</p>
-   <button type="button" class="autopill" id="tour">Play tour</button>
+  </div>
+  <div id="controlRow">
+   <label class="apart">Separate the parts<input type="range" id="apart" autocomplete="off" value="0" min="0" max="100"><output id="reading" for="apart">0%</output></label>
+   <div class="deck">
+    <button type="button" class="pill key" id="run" aria-pressed="false"><i data-i="play"></i>Start animation</button>
+    <button type="button" class="pill key" id="bolts" aria-pressed="false"><i data-i="bolt"></i>Show bolts and screws</button>
+    <button type="button" class="pill key" id="tires" aria-pressed="false" hidden>Show 37-inch tires</button>
+    <button type="button" class="pill" id="homeView"><i data-i="reset"></i>Reset view</button>
+    <button type="button" class="autopill" id="tour">Play tour</button>
+   </div>
   </div>
   <div class="told"><p id="modelName">Motorcycle</p><h3 id="head"></h3><p id="say"></p>
    <p class="limits">These models use approximate measurements. Use approved drawings for actual work.</p></div>
  </div>
  <div hidden>
-  <p data-model="r1" data-name="Motorcycle" data-title="Find a part before you reach for it" data-still="a/r1.0947c7ba.webp" data-alt="A black motorcycle">Move the body panels apart and select “Show bolts and screws.” Select a marker to see its location.</p>
-  <p data-model="car" data-name="Off-road car" data-title="Compare two tire sizes" data-still="a/car3d.b5ef943e.webp" data-alt="An off-road car on large tires">Switch between 37-inch and 40-inch tires to show a customer how the car would look before ordering.</p>
-  <p data-model="panel" data-name="Aircraft dashboard" data-title="Plan where the screens go" data-still="a/panel3d.dcf7c1e9.webp" data-alt="An aircraft dashboard with its screens and radios">Pull them forward to see each opening and talk through the layout with the owner.</p>
-  <p data-model="turbo" data-name="Engine" data-title="See inside a running engine" data-still="a/turbo3d.d5172bcb.webp" data-alt="A four-cylinder engine with a turbocharger">Select “Start animation” to show a new employee how the moving parts work together.</p>
+  <p data-model="r1" data-name="Motorcycle" data-title="Find a part before you reach for it" data-still="a/r13d.804cd737.webp" data-alt="A black motorcycle">Move the body panels apart and select “Show bolts and screws.” Select a marker to see its location.</p>
+  <p data-model="car" data-name="Off-road car" data-title="Compare two tire sizes" data-still="a/car3d.3f094fdb.webp" data-alt="An off-road car on large tires">Switch between 37-inch and 40-inch tires to show a customer how the car would look before ordering.</p>
+  <p data-model="panel" data-name="Aircraft dashboard" data-title="Plan where the screens go" data-still="a/panel3d.49bdbe0d.webp" data-alt="An aircraft dashboard with its screens and radios">Pull them forward to see each opening and talk through the layout with the owner.</p>
+  <p data-model="turbo" data-name="Engine" data-title="See inside a running engine" data-still="a/turbo3d.23ce2151.webp" data-alt="A four-cylinder engine with a turbocharger">Select “Start animation” to show a new employee how the moving parts work together.</p>
  </div>
 </section>
 
-<section class="ask-me" aria-labelledby="h-ask"><div class="wrap">
- <h2 class="big" id="h-ask">What does your team still do twice?</h2>
- <p class="lead">I’m looking to join a team and build software for its day-to-day work. Tell me about one task your team repeats.</p>
+<section class="ask-me" aria-labelledby="h-ask"><div class="wrap halves">
+ <h2 id="h-ask">What does your team still do twice?</h2>
+ <div><p class="lead"><span class="lift">I’m looking to join a team and build software for its day-to-day work.</span> Tell me about one task your team repeats.</p>
  <p class="fallback">My contact details are on my résumé.</p>
- <div class="row"><a class="button primary" href="./#work">Back to my work</a><a class="button plain" href="#repair">Try the repair example</a></div>
+ <div class="row"><a class="button primary" href="./#work">Back to my work</a><a class="button plain" href="#repair">Try the repair example</a></div></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>Ezra Whitney · Traverse City, Michigan · Open to remote work</span><a class="link" href="Ezra-Whitney-Showcase.pdf">Download a one-page summary</a></div></footer>
-<script src="a/examples.fc81e796.js"></script>
-<script src="a/films.c9fbe6fa.js"></script>
-<script src="a/play.3ab4e1e7.js"></script>
+<script src="a/examples.36f3ecf9.js"></script>
+<script src="a/films.64a4d283.js"></script>
+<script src="a/play.f25f2e7c.js"></script>
+<script src="a/look.89e639a2.js"></script>
 </body>
 </html>

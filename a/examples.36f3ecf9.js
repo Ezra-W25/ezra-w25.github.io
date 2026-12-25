@@ -36,7 +36,11 @@ const btn = (id, text, style = 'primary') => `<button type="button" class="butto
 const panel = (ic, name, body, cls = '') => `<section class="panel ${cls}" aria-label="${name}"><div class="panelhead">${icon(ic)}<strong>${name}</strong></div><div class="inside">${body}</div></section>`;
 const badge = (text, kind) => `<p class="badge ${kind}">${icon(kind === 'good' ? 'done' : 'time')}<span>${text}</span></p>`;
 const line = (ic, name, value) => `<div class="line"><span class="stamp">${icon(ic)}</span><div><b>${name}</b><span>${value}</span></div></div>`;
-const sum = (name, amount, id = '') => `<div class="sum"><span>${name}</span><strong${id ? ` id="${id}"` : ''}>${cash(amount)}</strong></div>`;
+// the four places the answer will fill, without words
+const soon = '<div class="soon" aria-hidden="true">' + ['tool', 'box', 'bill', 'bell'].map((n) => `<div><span class="stamp">${icon(n)}</span><i></i><i></i></div>`).join('') + '</div>';
+// after a yes, one line joins the two screens: from the total to the answer. Only where they stand side by side (site.css)
+const wire = '<div class="wire" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100C60 100 40 0 100 0"/></svg></div>';
+const sum = (name, amount, id = '', yes = false) => `<div class="sum${yes ? ' yes' : ''}"><span>${yes ? icon('done') : ''}${name}</span><strong${id ? ` id="${id}"` : ''}>${cash(amount)}</strong></div>`;
 
 // ---- approve a repair
 const jobs = [
@@ -56,13 +60,13 @@ const repair = {
   start: () => ({ pick: [1, 0], done: false }),
   view(s) {
     const total = jobs.reduce((t, j, i) => t + s.pick[i] * j.cost, 0), o = outcome[s.pick.join()];
-    const rows = jobs.map((j, i) => `<label class="choice${s.done ? ' locked' : ''}"><input type="checkbox" data-pick="${i}" ${s.pick[i] ? 'checked' : ''} ${s.done ? 'disabled' : ''}><span><b>${j.name}</b><small>${j.about}</small></span><b>${s.done && !s.pick[i] ? '<em>Skipped</em>' : cash(j.cost)}</b></label>`).join('');
-    const left = `<fieldset><legend class="sr">Repairs to approve</legend>${rows}</fieldset>` + sum(s.done ? 'You approved' : 'Your total today', total) +
+    const rows = jobs.map((j, i) => `<label class="choice${s.done ? ' locked' : ''}"><input type="checkbox" autocomplete="off" data-pick="${i}" ${s.pick[i] ? 'checked' : ''} ${s.done ? 'disabled' : ''}><span><b>${j.name}</b><small>${j.about}</small></span><b>${s.done && !s.pick[i] ? '<em>Skipped</em>' : cash(j.cost)}</b></label>`).join('');
+    const left = `<fieldset><legend class="sr">Repairs to approve</legend>${rows}</fieldset>` + sum(s.done ? 'You approved' : 'Your total today', total, '', s.done && total > 0) +
       (s.done ? btn('change', 'Change my choice', 'plain') : btn('approve', total ? `Approve ${cash(total)} in this demo` : 'Skip both for now'));
     const right = s.done
       ? badge(total ? 'The customer answered' : 'The customer skipped both', total ? 'good' : 'wait') + line('tool', 'Today’s job', o.job) + line('box', 'Parts needed', o.parts) + line('bill', 'Approved total', cash(total)) + line('bell', 'Next step', o.next)
-      : badge('Waiting for the customer', 'wait') + '<p class="idle">No work approved yet.</p>';
-    return { left: panel('phone', 'What the customer sees', left), right: panel('screen', 'What the mechanic sees', right, 'result'), why: s.done ? o.why : '', done: s.done,
+      : '<div class="state">' + badge('Waiting for the customer', 'wait') + '<p class="idle">No work approved yet.</p></div>' + soon;
+    return { left: panel('phone', 'What the customer sees', left, 'phone'), right: panel('screen', 'What the mechanic sees', right, 'result'), why: s.done ? o.why : '', done: s.done, joined: s.done && total > 0,
       say: s.done ? `The mechanic now sees: ${o.job} Parts needed: ${o.parts}. Approved total: ${cash(total)}. Next step: ${o.next}` : `Your total today is ${cash(total)}.` };
   },
   act(s, a) { if (a === 'approve') s.done = true; if (a === 'change') s.done = false; },
@@ -83,7 +87,7 @@ const number = {
       line('file', 'Estimate', yes ? 'Serial number 4728' : 'Serial number left blank') + line('box', 'Parts request', yes ? 'Serial number 4728' : 'Serial number left blank') +
       line('check', 'Record notes', yes ? 'The repair form originally said 4782.' : ask ? 'Two forms disagree: 4728 and 4782. Waiting for a mechanic.' : 'Two forms disagree: 4728 and 4782.');
     const why = yes ? 'The estimate and parts request now show 4728. The records keep a note that the repair form originally said 4782.' : ask ? 'The mechanic has been asked to check the number. It stays blank until someone confirms it.' : '';
-    return { left: panel('file', 'What the records say', left), right: panel('screen', 'What the shop sees', right, 'result'), why, done: !!s.answer,
+    return { left: panel('file', 'What the records say', left, 'sheet'), right: panel('screen', 'What the shop sees', right, 'result'), why, done: !!s.answer,
       say: why || (s.label ? 'The label on the display says serial number 4728. Choose what to do.' : 'Numbers don’t match. Leave the number blank on the estimate and parts request.') };
   },
   act(s, a) { if (a === 'label') s.label = true; if (a === 'use' || a === 'ask') s.answer = a; if (a === 'again') { s.label = false; s.answer = ''; } },
@@ -101,13 +105,13 @@ const extra = {
     const deal = sum(`${s.feet} extra feet`, add).replace('<strong>', '<strong>+') + sum('New total', all);
     let left;
     if (s.step === 'draft') left = `<p class="note">How much longer should the trench be?</p><div class="counter"><button type="button" data-do="less" aria-label="Remove 5 feet" ${s.feet <= 5 ? 'disabled' : ''}>${icon('minus')}</button><b>${s.feet} extra feet</b><button type="button" data-do="more" aria-label="Add 5 feet" ${s.feet >= 60 ? 'disabled' : ''}>${icon('plus')}</button></div>` + deal + btn('price', 'Show the customer the price');
-    else if (wait) left = `<p class="note">${s.feet} extra feet · ${cash(add)} more · New total ${cash(all)}</p>` + btn('yes', `Approve the extra ${cash(add)}`) + btn('no', 'Keep the original job', 'plain');
-    else left = `<p class="note">${yes ? `You approved ${s.feet} extra feet for ${cash(add)}.` : 'You kept the original job.'}</p>` + sum('Your total', yes ? all : BASE) + btn('again', 'Try a different length', 'plain');
+    else if (wait) left = `<p class="note"><span><span class="nb">${s.feet} extra feet ·</span> <span class="nb">${cash(add)} more ·</span> <span class="nb">New total ${cash(all)}</span></span></p>` + btn('yes', `Approve the extra ${cash(add)}`) + btn('no', 'Keep the original job', 'plain');
+    else left = `<p class="note">${yes ? `You approved ${s.feet} extra feet for ${cash(add)}.` : 'You kept the original job.'}</p>` + sum('Your total', yes ? all : BASE, '', yes) + btn('again', 'Try a different length', 'plain');
     const right = badge(yes ? 'The customer approved it' : no ? 'The customer said no' : wait ? 'Waiting for the customer' : 'Original job', yes ? 'good' : 'wait') +
       line('hat', 'The crew’s instructions', `Dig ${yes ? FEET + s.feet : FEET} feet.`) + line('bill', 'Draft bill', cash(yes ? all : BASE)) +
       line('check', 'Job record', yes ? `The customer approved the extra ${s.feet} feet.` : no ? 'The customer turned down the extra work.' : wait ? `Keep the original ${FEET} feet and ${cash(BASE)} for now.` : 'No changes yet.');
     const why = yes ? `The crew now sees ${FEET + s.feet} feet. The draft bill changes to ${cash(all)}. The job record shows that the customer approved the extra ${s.feet} feet.` : no ? `The crew still sees ${FEET} feet. The bill stays at ${cash(BASE)}. The job record shows that the customer turned down the extra work.` : '';
-    return { left: panel('phone', 'What the customer sees', left), right: panel('screen', 'What the crew and office see', right, 'result'), why, done: yes || no,
+    return { left: panel('phone', 'What the customer sees', left, 'phone'), right: panel('screen', 'What the crew and office see', right, 'result'), why, done: yes || no, joined: yes,
       say: why || (wait ? `Waiting for the customer. Keep the original ${FEET} feet and ${cash(BASE)} for now.` : `${s.feet} extra feet. ${cash(add)} more. New total ${cash(all)}.`) };
   },
   act(s, a) { if (a === 'less' || a === 'more') s.feet = Math.max(5, Math.min(60, s.feet + (a === 'less' ? -5 : 5))); if (a === 'price') s.step = 'wait'; if (a === 'yes' || a === 'no') s.step = a; if (a === 'again') s.step = 'draft'; },
@@ -119,7 +123,7 @@ function mount(root) {
   const station = slot('station'), state = cases.map((c) => c.start()); let now = 0, locked = 0;
   function render(speak, focus) {
     const v = cases[now].view(state[now]);
-    station.innerHTML = v.left + v.right; put('why', v.why); root.classList.toggle('done', v.done);
+    station.innerHTML = v.left + v.right + (v.joined ? wire : ''); put('why', v.why); root.classList.toggle('done', v.done);
     if (speak) put('notice', v.say);
     if (focus) (station.querySelector(focus) || station.querySelector('.button'))?.focus({ preventScroll: true });
     return v;
@@ -132,14 +136,21 @@ function mount(root) {
     render(false); if (speak) put('notice', c.field + '. ' + c.title);
   }
   function restart() { state[now] = cases[now].start(); render(false); put('notice', 'Started over.'); }
+  let finger = false; // iPads count every tap as a first one
+  root.addEventListener('pointerdown', (e) => { finger = e.pointerType === 'touch'; }, true);
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]'); if (!b || b.disabled || !station.contains(b)) return;
-    if (performance.now() < locked && e.detail > 1 && !/^(less|more)$/.test(b.dataset.do)) return; // the second half of a double tap must not undo the first
+    if (performance.now() < locked && (e.detail > 1 || finger) && !/^(less|more)$/.test(b.dataset.do)) return; // the second half of a double tap must not undo the first
     const a = b.dataset.do; cases[now].act(state[now], a); locked = performance.now() + 500;
     const v = render(true, `[data-do="${a}"]:not(:disabled)`);
-    // on a phone the answer sits right under the button: bring it into view if it is below the fold
-    const r = station.querySelector('.result').getBoundingClientRect();
-    if (v.done && matchMedia('(max-width:740px)').matches && r.top + Math.min(r.height, 330) > innerHeight) scrollBy({ top: Math.min(r.top - 90, r.bottom - innerHeight + 16), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    // on a phone the answer sits right under the button: show both screens whole when they fit, else bring the answer into view
+    if (!v.done) return;
+    const top = station.firstElementChild.getBoundingClientRect().top, r = station.querySelector('.result').getBoundingClientRect(), bar = (document.querySelector('.bar')?.offsetHeight || 0) + 8;
+    let by = 0;
+    if (!matchMedia('(max-width:740px),(max-height:500px)').matches) by = Math.max(0, Math.min(slot('why').parentElement.getBoundingClientRect().bottom + 16 - innerHeight, Math.min(top, r.top) - bar)); // on a computer the screens stay, and what comes under them moves into view
+    else if (r.bottom - top + bar + 8 <= innerHeight) by = top - bar;
+    else if (r.top < bar || r.top + Math.min(r.height, 330) > innerHeight) by = Math.min(r.top - 90, r.bottom - innerHeight + 16);
+    if (by) scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   });
   root.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter' && e.target.closest('[data-do]') && !/^(less|more)$/.test(e.target.closest('[data-do]').dataset.do)) e.preventDefault(); }); // a held Enter must not answer twice
   root.addEventListener('change', (e) => { const i = e.target.dataset?.pick; if (i === undefined) return; state[0].pick[i] = e.target.checked ? 1 : 0; render(true, `[data-pick="${i}"]`); });
