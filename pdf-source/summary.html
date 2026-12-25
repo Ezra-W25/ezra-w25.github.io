@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- The page behind Ezra-Whitney-Showcase.pdf. To make the PDF again: open this file in Chrome and print it to PDF: Letter, no margins, background graphics on.
+     Its words are the words of the site: change both together. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ezra Whitney | Custom Software &amp; Workflow Automation</title>
+<meta name="author" content="Ezra Whitney">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(inter-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Inter;src:url(inter-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Inter;src:url(inter-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Inter Display";src:url(inter-display-700.woff2) format("woff2");font-weight:700}
+@page{size:letter;margin:0}
+*{box-sizing:border-box;margin:0}
+html{background:#fff}
+body{width:612pt;height:792pt;overflow:hidden;display:flex;flex-direction:column;font:400 10.5pt/1.45 Inter,Arial,sans-serif;letter-spacing:-.004em;color:#0b1746;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header,section,footer{padding-inline:43.5pt}
+a{color:inherit}h1,h2,header strong{font-family:"Inter Display",Inter,Arial,sans-serif}h1,h2,h3{font-weight:700;letter-spacing:-.022em;line-height:1.14;text-wrap:balance}p{text-wrap:pretty}img{display:block}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;padding-top:24pt}
+header strong{display:flex;align-items:center;gap:9pt;font-size:20.5pt;letter-spacing:-.026em;line-height:1}header svg{width:33pt;height:auto}
+header span{font-weight:600}
+.rule{flex:none;height:.75pt;margin:12pt 43.5pt 0;background:#c9d5f0}
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+/* who and what */
+.open{display:grid;grid-template-columns:300pt 1fr;column-gap:10pt;align-items:center;padding-block:17pt 18pt}
+.open h1{font-size:24.4pt;letter-spacing:-.03em;line-height:1.1}.open p{margin-top:8.5pt}
+.open img{width:100%;height:auto;margin-top:4pt}
+/* the three projects: headings and words start on shared lines */
+.built{background:#f0f4fd;padding-block:15pt 16pt}
+h2{font-size:17.6pt}
+.three{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;column-gap:26pt;margin-top:11pt}
+.three div{grid-row:1/3;display:grid;grid-template-rows:subgrid;border-top:1.5pt solid #1338c6;padding-top:8pt}.three h3{font-size:12.2pt;letter-spacing:-.018em;color:#1338c6}.three p{margin-top:4.5pt}
+/* the sample job */
+.job{flex:1;display:grid;grid-template-columns:172pt 1fr;column-gap:30pt;align-items:center}
+.job img{width:100%;height:auto}
+.pill{display:inline-block;padding:2.4pt 8.5pt;border-radius:20pt;box-shadow:inset 0 0 0 .9pt #0b1746;font-weight:600;font-size:9.2pt}
+.job h2{margin-top:6pt;font-size:16pt}.job p{margin-top:4pt}
+.go{display:inline-block;margin-top:8.5pt;padding:6pt 12pt;border-radius:5pt;background:#1338c6;color:#fff;font-weight:600;text-decoration:none}
+/* how to reach Ezra */
+footer{flex:none;background:#0b1746;color:#fff;padding-block:18pt 21pt}
+footer h2{font-size:21pt}footer p{margin-top:6pt;color:#e3e9fb}
+.reach{display:flex;justify-content:space-between;align-items:baseline;margin-top:12pt;padding-top:12pt;border-top:.75pt solid #53618f;font-weight:700;font-size:12.8pt;letter-spacing:-.012em}
+.reach a{text-underline-offset:3.5pt;text-decoration-thickness:.8pt}
+</style>
+</head>
+<body>
+<header><strong><svg viewBox="0 0 58 42" aria-hidden="true"><path fill="#183dd9" d="M0 5h13l8 22-5 13h-3z"/><path fill="#09269e" d="M13 40l8-13-4-10z"/><path fill="#345bff" d="M13 40L25 5h12L25 40z"/><path fill="#1335c8" d="M25 5h12l7 22-5 13h-2z"/><path fill="#08209b" d="M37 40l7-13-4-11z"/><path fill="#3158ff" d="M37 40L47 5l11-5-11 40z"/></svg>Ezra Whitney</strong><span>Traverse City, Michigan · Open to remote work</span></header>
+<div class="rule"></div>
+<main>
+<section class="open"><div><h1>I build simple software that cuts out repetitive work and keeps operations moving.</h1>
+ <p>Working as an aircraft mechanic has shown me how much time can be lost to paperwork, repetitive tasks and inefficient processes. That experience has fueled my passion for problem-solving, workflow optimization and technology.</p>
+ <p>I enjoy learning how businesses operate, identifying where things slow down and building practical solutions through AI, automation and custom software.</p></div>
+ <img src="motorcycle.jpg" width="1110" height="817" alt="A black motorcycle, one of the 3D models on the site"></section>
+<section class="built"><h2>Software I’ve built for an aircraft repair shop</h2>
+ <div class="three">
+  <div><h3>Find missing or expired paperwork</h3><p>I built a tracker so staff can check supplier paperwork without searching through a binder.</p></div>
+  <div><h3>Plan an aircraft upgrade</h3><p>I built a planner so the shop can compare upgrade options and see how each affects the aircraft’s weight and balance before quoting the job.</p></div>
+  <div><h3>Check each area while it’s open</h3><p>I organized the checklist around the job. Test first, inspect each area while the panels are off, then close up and test again.</p></div>
+ </div></section>
+<section class="job"><img src="car.jpg" width="1000" height="663" alt="A blue car with sheets of paper blowing off the back">
+ <div><span class="pill">Made-up example</span><h2>Sample job · Customer approval</h2>
+ <p>A customer approves $425 for brakes and skips a $48 filter. The mechanic gets a work order, a parts list and a reminder about the filter. The bill stays at $425.</p>
+ <a class="go" href="https://ezra-w25.github.io/#repair">Try the repair example</a></div></section>
+</main>
+<footer><h2>Let’s talk about your team.</h2>
+ <p>I’m looking for a role building software for day-to-day operations. Tell me about a handoff that slows your team down. I’ll walk you through what I’d change and how we could tell if it helped.</p>
+ <div class="reach"><a href="mailto:ezratc9189@gmail.com">ezratc9189@gmail.com</a><a href="https://ezra-w25.github.io/">ezra-w25.github.io</a></div></footer>
+</body>
+</html>
